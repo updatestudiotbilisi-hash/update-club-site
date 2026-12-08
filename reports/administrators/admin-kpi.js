@@ -135,15 +135,15 @@ const AdminKPI = (() => {
       }).join('');
       $('kpi-detail').innerHTML =
         '<div class="kpi-progress"><div><small>Закрытые коммерческие визиты студии</small><strong>' + fmt(entry.studioVisits) + '</strong><span>' + remaining + '</span></div>' +
-        '<ul aria-label="Ступени мотивации">' + rates + '</ul></div>' +
+        (!management ? '<div class="kpi-premium-hero"><small>Ваша расчётная премия</small><strong>' + gel(entry.people[0]?.bonus?.total) + '</strong><span>' + (entry.closed ? 'Итог за выбранный месяц' : 'Предварительно · месяц ещё продолжается') + '</span></div>' : '') + '<ul aria-label="Ступени мотивации">' + rates + '</ul></div>' +
         '<p class="kpi-note">' + (entry.closed ? 'Закрытый месяц' : 'Предварительный расчёт') + ' · по ' + date(entry.through) + ' включительно.</p>' +
         '<div class="kpi-people">' + entry.people.map(person => personCard(person, management)).join('') + '</div>' +
         (management && entry.unmatched ? '<p class="kpi-note">Поступления на сверке продавца или категории: ' + gel(entry.unmatched) + '.</p>' : '') +
         '<details class="kpi-method" open><summary>Как считается премия</summary>' +
-        '<p>Итог месяца определяет ставку для всего месяца. В общий порог входят состоявшиеся коммерческие визиты студии, включая онлайн. Личная премия учитывает услуги по записям, созданным под вашим аккаунтом, после посещения и полной оплаты. Две оплаченные услуги дают две выплаты.</p>' +
+        entry.people.filter(person => person.bonus).map(person => '<div class="kpi-formula">' + (management ? '<h3>' + escape(person.name) + '</h3>' : '') + '<p><b>За оказанные услуги</b><strong>' + fmt(person.services) + ' услуг × ' + gel(entry.tier.service) + ' = ' + gel(person.bonus.service) + '</strong></p><p><b>С личных продаж</b><strong>' + gel(person.sales) + ' × ' + fmt(entry.tier.percent) + '% = ' + gel(person.bonus.sales) + '</strong><small>Товары, абонементы, депозиты и сертификаты; за вычетом возвратов.</small></p><p><b>Итого премия</b><strong>' + gel(person.bonus.service) + ' + ' + gel(person.bonus.sales) + ' = ' + gel(person.bonus.total) + '</strong></p></div>').join('') + '<p>Итог месяца определяет ставку для всего месяца. В общий порог входят состоявшиеся коммерческие визиты студии, включая онлайн. Личная премия учитывает услуги по записям, созданным под вашим аккаунтом, после посещения и полной оплаты. Две оплаченные услуги дают две выплаты.</p>' +
         '<p>Комиссия считается по оплаченным товарам, абонементам, депозитам и сертификатам у продавца, указанного в Altegio, за вычетом возвратов. Визит относится к месяцу посещения, продажа — к месяцу оплаты.</p></details>';
     };
-    root.innerHTML = '<div class="kpi-heading"><div><p class="eyebrow">МОТИВАЦИЯ</p><h2>Записи, продажи и премия</h2></div>' +
+    root.innerHTML = '<div class="kpi-heading"><div><p class="eyebrow">МОТИВАЦИЯ</p><h2>' + (management ? 'Записи, продажи и премия' : 'Личный кабинет<br>' + escape(data.months[0]?.people[0]?.name || 'Администратор')) + '</h2></div>' +
       (management && data.access?.length ? '<a id="kpi-access-link" class="kpi-cabinet" href="#administrator-access">Доступы ↘</a>' : '') +
       '<div><label for="kpi-month">Месяц</label><select id="kpi-month"></select></div></div><div id="kpi-detail"></div>';
     for (const entry of data.months) $('kpi-month').add(new Option(monthName(entry.month), entry.month));
@@ -158,6 +158,53 @@ const AdminKPI = (() => {
       if (shortcut) shortcut.onclick = () => { $('administrator-access').open = true; };
     }
   }
+  function setupDocuments(password) {
+    const section = document.createElement('section');
+    section.className = 'kpi-documents';
+    section.innerHTML = '<p class="eyebrow">ДОКУМЕНТЫ</p><h2>Всё о работе и премии</h2><p>Откройте документ, чтобы прочитать его полностью.</p><div class="kpi-document-buttons"><button type="button" class="outline" data-document="regulation">Регламент администратора ↗</button><button type="button" class="outline" data-document="bonus">Как считается премия ↗</button></div><p role="status" class="document-status"></p>';
+    $('personal-report').append(section);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'kpi-document-viewer';
+    dialog.innerHTML = '<div class="document-toolbar"><h2></h2><button type="button" class="outline" data-close>Закрыть ×</button></div><div class="document-navigation"><button type="button" class="outline" data-prev>← Назад</button><span aria-live="polite"></span><button type="button" class="outline" data-zoom>Увеличить</button><button type="button" class="outline" data-next>Далее →</button></div><div class="document-page"><img draggable="false" alt=""></div>';
+    document.body.append(dialog);
+    let documents, active, page = 0;
+    const picture = dialog.querySelector('img');
+    const previous = dialog.querySelector('[data-prev]');
+    const next = dialog.querySelector('[data-next]');
+    function showPage() {
+      picture.src = active.pages[page];
+      picture.alt = active.title + ', страница ' + (page + 1);
+      dialog.querySelector('.document-navigation span').textContent = (page + 1) + ' / ' + active.pages.length;
+      previous.disabled = page === 0;
+      next.disabled = page === active.pages.length - 1;
+      dialog.querySelector('.document-page').scrollTop = 0;
+    }
+    previous.onclick = () => { if (page > 0) { page--; showPage(); } };
+    next.onclick = () => { if (page < active.pages.length - 1) { page++; showPage(); } };
+    dialog.querySelector('[data-zoom]').onclick = event => { const zoomed = picture.classList.toggle('zoomed'); event.currentTarget.textContent = zoomed ? 'По ширине' : 'Увеличить'; };
+    dialog.querySelector('[data-close]').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => { picture.removeAttribute('src'); document.body.classList.remove('reading-document'); });
+    dialog.addEventListener('contextmenu', event => event.preventDefault());
+    dialog.addEventListener('dragstart', event => event.preventDefault());
+    dialog.addEventListener('copy', event => event.preventDefault());
+    for (const button of section.querySelectorAll('[data-document]')) button.onclick = async () => {
+      const status = section.querySelector('.document-status');
+      button.disabled = true;
+      status.textContent = 'Открываем документ…';
+      try {
+        documents ||= await decrypt('documents.enc.json', password);
+        active = documents.documents.find(item => item.id === button.dataset.document);
+        if (!active?.pages.length) throw new Error('Missing document');
+        page = 0;
+        dialog.querySelector('h2').textContent = active.title;
+        showPage();
+        dialog.showModal();
+        document.body.classList.add('reading-document');
+        status.textContent = '';
+      } catch { status.textContent = 'Не удалось открыть документ. Попробуйте ещё раз.'; }
+      finally { button.disabled = false; }
+    };
+  }
   if ($('personal-login')) {
     const slug = location.pathname.split('/').filter(Boolean).at(-1);
     $('personal-name').textContent = knownNames[slug] || 'Аналитика администратора';
@@ -170,6 +217,7 @@ const AdminKPI = (() => {
       try {
         const data = await decrypt('data.enc.json', input.value);
         render($('motivation'), data, false);
+        setupDocuments(input.value);
         input.value = '';
         $('personal-error').textContent = '';
         $('lock').hidden = true;
