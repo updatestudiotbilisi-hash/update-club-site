@@ -35,7 +35,8 @@ const AdminKPI = (() => {
       '<div class="kpi-stats">' + [
         ['Записано на этот месяц', fmt(row.booked)], ['Визиты состоялись', fmt(row.arrived)],
         ['Оплаченные услуги', fmt(row.services)], ['Оплаченные продажи', gel(row.sales)],
-        ['Смены по графику', fmt(row.shifts)]
+        ['Смены по графику', fmt(row.shifts)],
+        ['Часы по графику', fmt(row.hours)]
       ].map(([label,value]) => '<div><span>' + label + '</span><strong>' + value + '</strong></div>').join('') +
       '</div><ul class="kpi-products">' + breakdown + '</ul>' +
       '<div class="kpi-pay"><span>Расчётная премия</span><strong>' + bonus + '</strong><small>' + detail + '</small></div>' +
