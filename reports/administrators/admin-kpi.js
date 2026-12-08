@@ -27,19 +27,24 @@ const AdminKPI = (() => {
   function personCard(row, management) {
     const link = management ? '<a class="kpi-cabinet" href="personal/' + escape(row.slug) + '/">Личный кабинет ↗</a>' : '';
     const breakdown = row.products.map(product =>
-      '<li><span>' + escape(product.category) + '</span><strong>' + gel(product.amount) + '</strong><small>' + fmt(product.purchases) + ' оплат</small></li>').join('');
+      '<li><span>' + escape(product.category) + '</span><strong>' + gel(product.amount) + '</strong><small>' + fmt(product.purchases) + ' продаж в зачёте</small></li>').join('');
     const bonus = row.bonus ? gel(row.bonus.total) : '—';
     const detail = row.bonus ? gel(row.bonus.service) + ' за услуги + ' + gel(row.bonus.sales) + ' с продаж' : 'Учётная запись владельца';
     return '<article class="kpi-person"><header><div><h3>' + escape(row.name) + '</h3>' +
       (row.owner ? '<p>Владелец</p>' : '') + '</div>' + link + '</header>' +
       '<div class="kpi-stats">' + [
         ['Записано на этот месяц', fmt(row.booked)], ['Визиты состоялись', fmt(row.arrived)],
-        ['Оплаченные услуги', fmt(row.services)], ['Оплаченные продажи', gel(row.sales)],
+        ['Оплаченные услуги', fmt(row.services)], ['Оплаченные продажи в зачёте', gel(row.sales)],
         ['Смены по графику', fmt(row.shifts)],
         ['Часы по графику', fmt(row.hours)]
       ].map(([label,value]) => '<div><span>' + label + '</span><strong>' + value + '</strong></div>').join('') +
       '</div><ul class="kpi-products">' + breakdown + '</ul>' +
       '<div class="kpi-pay"><span>Расчётная премия</span><strong>' + bonus + '</strong><small>' + detail + '</small></div>' +
+      (row.adjustments?.services || row.adjustments?.sales ? '<p class="kpi-note">В итог уже включена согласованная корректировка: ' +
+        (row.adjustments.services ? fmt(row.adjustments.services) + ' услуг (' + gel(row.adjustments.serviceBonus) + ' премии)' : '') +
+        (row.adjustments.services && row.adjustments.sales ? '; ' : '') +
+        (row.adjustments.sales ? 'доля совместных продаж ' + gel(row.adjustments.sales) + ' (' + gel(row.adjustments.salesBonus) + ' премии)' : '') +
+        '. Повторно прибавлять эти суммы не нужно.</p>' : '') +
       (row.pending ? '<p class="kpi-note">Услуг на сверке оплаты: ' + fmt(row.pending) + '.</p>' : '') + '</article>';
   }
   function renderAccess(root, access) {
