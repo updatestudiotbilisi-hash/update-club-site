@@ -152,3 +152,22 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
   .theme-ornament .design:after{right:4%;top:2%;text-shadow:18px 35px 0 #ffd572}
   .theme-ornament .certificate-offer:after{width:120px;height:120px;right:-42px;top:-42px}
 }
+
+/* Keep editorial text comfortably wide on large desktop screens. */
+.wrap{width:min(1720px,calc(100% - clamp(2rem,4vw,5rem)))}
+.theme-ornament .hero h1{
+  max-width:22ch;
+  font-size:clamp(3rem,6.4vw,7.25rem);
+  overflow-wrap:normal;
+  word-break:normal
+}
+.theme-ornament .hero p{max-width:50ch}
+
+@media(max-width:760px){
+  .wrap{width:calc(100% - 2rem)}
+  .theme-ornament .hero h1{
+    max-width:16ch;
+    font-size:clamp(2.55rem,10.5vw,5rem);
+    overflow-wrap:break-word
+  }
+}
