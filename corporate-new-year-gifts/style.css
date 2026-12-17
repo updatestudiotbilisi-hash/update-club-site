@@ -229,6 +229,38 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
   object-fit:cover;
   object-position:center
 }
+.theme-ornament .design:after{display:none}
+.star-cluster{
+  position:absolute;
+  z-index:2;
+  top:clamp(1rem,3vw,2.75rem);
+  right:clamp(.5rem,2.5vw,2.5rem);
+  width:clamp(108px,11vw,180px);
+  height:clamp(92px,9vw,150px);
+  pointer-events:none
+}
+.star-cluster i{position:absolute;display:block;filter:drop-shadow(0 4px 0 rgba(104,27,84,.14))}
+.star-cluster i:nth-child(1){width:46%;aspect-ratio:1;right:0;top:0;background:var(--coral);clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%)}
+.star-cluster i:nth-child(2){width:29%;aspect-ratio:1;left:10%;bottom:4%;background:var(--pink);clip-path:polygon(50% 0,58% 39%,100% 50%,58% 61%,50% 100%,42% 61%,0 50%,42% 39%)}
+.star-cluster i:nth-child(3){width:20%;aspect-ratio:1;left:38%;top:8%;background:var(--yellow);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.theme-ornament .services .outline{color:var(--plum);background:#fff0d8;border-color:#fff0d8}
+.theme-ornament .services .outline:hover{color:var(--plum);background:var(--yellow);border-color:var(--yellow)}
+a,.button,.outline{cursor:pointer}
+.theme-ornament .mast nav a,.theme-ornament .languages a,.button,.outline,.service-list article,.film,.events img{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,filter .25s ease}
+.theme-ornament .mast nav a:hover,.theme-ornament .languages a:hover{transform:translateY(-2px)}
+.button:hover,.outline:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(104,27,84,.28)}
+.theme-ornament .service-list article{overflow:hidden}
+.theme-ornament .service-list article:hover{transform:translateY(-8px);box-shadow:0 12px 0 rgba(243,160,202,.35);background:#103f37}
+.theme-ornament .service-list img{transition:transform .45s cubic-bezier(.2,.75,.25,1),filter .3s ease}
+.theme-ornament .service-list article:hover img{transform:scale(1.035);filter:saturate(.9) contrast(1.05) brightness(1.05)}
+.theme-ornament .film:hover{transform:translate(-4px,-4px);box-shadow:16px 16px 0 var(--cream)}
+.theme-ornament .events img:hover{transform:translate(4px,-4px);box-shadow:-16px 16px 0 var(--orange)}
+@keyframes star-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(7deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .star-cluster i:nth-child(1){animation:star-float 4.2s ease-in-out infinite}
+  .star-cluster i:nth-child(2){animation:star-float 5.2s ease-in-out -1.4s infinite reverse}
+  .star-cluster i:nth-child(3){animation:star-float 3.7s ease-in-out -.7s infinite}
+}
 .contact-modal{
   position:fixed;
   inset:0;
@@ -293,6 +325,7 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
     letter-spacing:.35em;
     text-shadow:none
   }
+  .star-cluster{top:.75rem;right:.25rem;width:96px;height:84px}
   .certificate-offer{padding:1.25rem;gap:1.25rem}
   .certificate-offer h3{font-size:clamp(1.75rem,8.5vw,2.7rem)}
   .contact-choices{grid-template-columns:1fr}
