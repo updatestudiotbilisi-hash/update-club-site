@@ -153,15 +153,69 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
   .theme-ornament .certificate-offer:after{width:120px;height:120px;right:-42px;top:-42px}
 }
 
-/* Keep editorial text comfortably wide on large desktop screens. */
-.wrap{width:min(1720px,calc(100% - clamp(2rem,4vw,5rem)))}
-.theme-ornament .hero h1{
-  max-width:22ch;
-  font-size:clamp(3rem,6.4vw,7.25rem);
+/* Fluid editorial layout for laptops and very wide displays. */
+.wrap{width:min(2440px,calc(100% - clamp(2rem,3vw,5.5rem)))}
+.theme-ornament h1,.theme-ornament h2,.theme-ornament h3{
   overflow-wrap:normal;
   word-break:normal
 }
-.theme-ornament .hero p{max-width:50ch}
+.theme-ornament .hero-copy{padding-block:clamp(3rem,6vw,6rem)}
+.theme-ornament .hero h1{
+  max-width:20ch;
+  font-size:clamp(3.25rem,5.8vw,7rem)
+}
+.theme-ornament .hero p{max-width:54ch}
+.theme-ornament h2{
+  max-width:24ch;
+  font-size:clamp(2.5rem,3.8vw,4.6rem);
+  line-height:1.01
+}
+.theme-ornament .block>h2{max-width:none;white-space:nowrap;text-wrap:nowrap}
+.design{
+  grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);
+  gap:clamp(2rem,5vw,7rem);
+  padding-block:clamp(4rem,7vw,7.5rem)
+}
+.design>div:last-child{align-self:center;max-width:58rem}
+.design>div:last-child p{max-width:56ch}
+.block{padding-block:clamp(4rem,6vw,7rem)}
+.block>p,.offer-terms{max-width:74ch}
+.certificate-offer{
+  display:grid;
+  grid-template-columns:minmax(300px,.9fr) minmax(420px,1.1fr);
+  gap:1rem clamp(2rem,4vw,6rem);
+  align-items:start;
+  padding:clamp(2rem,4vw,4.5rem)
+}
+.certificate-offer h3{
+  grid-column:1;
+  max-width:20ch;
+  font-size:clamp(2rem,2.7vw,3.2rem)
+}
+.certificate-offer table{
+  grid-column:2;
+  grid-row:1 / span 2;
+  width:100%;
+  max-width:none;
+  margin:0
+}
+.certificate-offer .example{
+  grid-column:1;
+  max-width:42ch;
+  align-self:end
+}
+.offer-terms{margin-top:clamp(1.5rem,2vw,2.25rem)}
+.service-list{gap:clamp(1rem,2vw,2rem)}
+
+@media(max-width:1050px){
+  .theme-ornament .block>h2{white-space:normal;text-wrap:balance}
+  .certificate-offer{grid-template-columns:1fr}
+  .certificate-offer h3,.certificate-offer table,.certificate-offer .example{
+    grid-column:1;
+    grid-row:auto
+  }
+  .certificate-offer h3{max-width:22ch}
+}
 
 @media(max-width:760px){
   .wrap{width:calc(100% - 2rem)}
@@ -170,4 +224,12 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
     font-size:clamp(2.55rem,10.5vw,5rem);
     overflow-wrap:break-word
   }
+  .theme-ornament h2{
+    max-width:18ch;
+    font-size:clamp(2.2rem,10vw,3.8rem);
+    overflow-wrap:break-word
+  }
+  .design{grid-template-columns:1fr;gap:2rem;padding-block:3.5rem}
+  .certificate-offer{padding:1.25rem;gap:1.25rem}
+  .certificate-offer h3{font-size:clamp(1.75rem,8.5vw,2.7rem)}
 }
