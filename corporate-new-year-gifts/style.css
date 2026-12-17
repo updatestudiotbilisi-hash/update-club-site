@@ -165,6 +165,8 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
   font-size:clamp(3.25rem,5.8vw,7rem)
 }
 .theme-ornament .hero p{max-width:54ch}
+.theme-ornament body{font-size:clamp(1.12rem,1vw,1.3rem)}
+.theme-ornament p{line-height:1.65}
 .theme-ornament h2{
   max-width:24ch;
   font-size:clamp(2.5rem,3.8vw,4.6rem);
@@ -175,6 +177,22 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
   grid-template-columns:minmax(0,1fr) minmax(360px,.92fr);
   gap:clamp(2rem,5vw,7rem);
   padding-block:clamp(4rem,7vw,7.5rem)
+}
+.theme-ornament .design:after{
+  content:'✦  ✦';
+  right:2.5%;
+  top:6%;
+  letter-spacing:.55em;
+  text-shadow:none;
+  white-space:nowrap
+}
+.film{width:min(100%,560px);justify-self:center}
+.film video{
+  width:100%;
+  height:auto;
+  aspect-ratio:9/16;
+  object-fit:contain;
+  object-position:center
 }
 .design>div:last-child{align-self:center;max-width:58rem}
 .design>div:last-child p{max-width:56ch}
@@ -206,6 +224,43 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
 }
 .offer-terms{margin-top:clamp(1.5rem,2vw,2.25rem)}
 .service-list{gap:clamp(1rem,2vw,2rem)}
+.service-list img{
+  aspect-ratio:9/16;
+  object-fit:cover;
+  object-position:center
+}
+.contact-modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:1rem;
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,visibility .2s ease
+}
+.contact-modal:target{visibility:visible;opacity:1;pointer-events:auto}
+.modal-backdrop{position:absolute;inset:0;background:rgba(25,9,31,.72);backdrop-filter:blur(8px)}
+.modal-card{
+  position:relative;
+  z-index:1;
+  width:min(620px,100%);
+  padding:clamp(2rem,5vw,4rem);
+  background:#fff0d8;
+  color:var(--plum);
+  border:3px solid var(--coral);
+  box-shadow:12px 12px 0 var(--pink)
+}
+.modal-card h2{max-width:12ch!important;margin:.4rem 0 1rem;font-size:clamp(2.3rem,5vw,4.4rem)!important}
+.modal-card>p:not(.modal-kicker){max-width:43ch}
+.modal-kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.modal-close{position:absolute;top:.6rem;right:1rem;font-size:2.4rem;line-height:1;text-decoration:none;color:inherit}
+.contact-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.75rem}
+.contact-choices .button{display:flex;justify-content:center;min-width:0;padding:.9rem .75rem}
+.contact-choices .telegram{background:#2d7dd2;color:#fff}
+.contact-choices .email{background:var(--green);color:#fff}
 
 @media(max-width:1050px){
   .theme-ornament .block>h2{white-space:normal;text-wrap:balance}
@@ -230,6 +285,16 @@ header{background:#242422f2;border-bottom:1px solid #ffffff32;backdrop-filter:bl
     overflow-wrap:break-word
   }
   .design{grid-template-columns:1fr;gap:2rem;padding-block:3.5rem}
+  .film{width:min(100%,420px)}
+  .theme-ornament .design:after{
+    right:1rem;
+    top:1.25rem;
+    font-size:2.8rem;
+    letter-spacing:.35em;
+    text-shadow:none
+  }
   .certificate-offer{padding:1.25rem;gap:1.25rem}
   .certificate-offer h3{font-size:clamp(1.75rem,8.5vw,2.7rem)}
+  .contact-choices{grid-template-columns:1fr}
+  .modal-card{padding:2rem 1.25rem;box-shadow:7px 7px 0 var(--pink)}
 }
