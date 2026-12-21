@@ -56,8 +56,8 @@ function snow(t){
  if(current===3)firEdges(t)
  if(current===6)winterBerries(t)
  if(current===8){glitter(t);glitter(t+4500,true);return}
- if(current===10){fire(t);return}
- if([4,5,9].includes(current)){crystals(t);return}
+ if(current===10)return
+ if([4,5,9,12].includes(current)){crystals(t);return}
  }
  ctx.fillStyle=site.hidden||dark.includes(current)?'white':'#80b1ef'
  for(let [x,y,r,a] of flakes.slice(0,Math.min(130,sky.width/6))){
@@ -165,7 +165,7 @@ site.addEventListener('touchend',e=>{
  touch=null
 },{passive:true})
 addEventListener('keydown',e=>{
- if(site.hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ if(document.querySelector("#contents").open||site.hidden||e.altKey||e.ctrlKey||e.metaKey)return
  let d=['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0
  if(d&&(edge(d)||['ArrowRight','ArrowLeft'].includes(e.key))){e.preventDefault();show(current+d)}
 })
@@ -216,10 +216,10 @@ function firEdges(t){
  }
 }
 function crystals(t){
- ctx.save();ctx.strokeStyle='white'
+ ctx.save();ctx.strokeStyle=current===12?'#478ce5':'white'
  for(let [x,y,r,a] of flakes.slice(0,sky.width<700?32:85)){
   const X=x*sky.width+18*Math.sin(a+t/1700),Y=(y*sky.height+t*r/70)%(sky.height+50)-25
-  const radius=(current===5?3:5)*r
+  const radius=(current===5?3.6:5.8)*r
   ctx.save();ctx.translate(X,Y);ctx.rotate(a+t/4200)
   ctx.globalAlpha=(X<sky.width*.1||X>sky.width*.9||Y<95)?.72:.24
   ctx.lineWidth=Math.max(1,radius*.108)
@@ -247,30 +247,6 @@ function glitter(t,extra=false){
    const l=i%2?L*.19:L;ctx.lineTo(Math.sin(i*Math.PI/4)*l,Math.cos(i*Math.PI/4)*l)
   }
   ctx.fill();ctx.restore()
- }
- ctx.restore()
-}
-function fire(t){
- const slot=document.getElementById("hearth").getBoundingClientRect(),size=slot.height*.82
- ctx.save();ctx.globalAlpha=1
- ctx.translate(slot.left+slot.width/2,slot.bottom-size*.21)
- ctx.scale(size/100,size/100)
- const glow=ctx.createRadialGradient(0,-24,0,0,-24,145)
- glow.addColorStop(0,'#ff9233a1');glow.addColorStop(1,'#fa4b0000')
- ctx.fillStyle=glow;ctx.fillRect(-150,-175,300,300)
- for(const sign of [-1,1]){
-  ctx.save();ctx.rotate(sign*.25);ctx.fillStyle='#733f39';ctx.fillRect(-45,0,90,14)
-  ctx.fillStyle='#d58b55';ctx.beginPath();ctx.ellipse(sign*44,7,5,7,0,0,7);ctx.fill();ctx.restore()
- }
- for(let i=0;i<12;i++){
-  const x=Math.sin(i*7)*24,H=(80-i*4+Math.sin(t/130+i*17)*12)*(1-Math.abs(x)/60),s=Math.sin(t/190+i*31)*12
-  ctx.beginPath();ctx.moveTo(x-14,0)
-  ctx.bezierCurveTo(x-26,-H*.5,x+s+8,-H*.65,x+s,-H)
-  ctx.bezierCurveTo(x+s+9,-H*.6,x+26,-H*.4,x+13,0)
-  ctx.fillStyle=i<5?'#ff6021':i<9?'#ffac27':'#fff5b0';ctx.fill()
- }
- for(let i=0;i<19;i++){
-  const k=(t/2000+i*.17)%1;ctx.globalAlpha=1-k;ctx.fillStyle='#ffe89b';ctx.fillRect(26*Math.sin(i*4+k*6),-35-110*k,2,3)
  }
  ctx.restore()
 }
@@ -320,12 +296,50 @@ function winterBerries(t){
  }
  ctx.restore()
 }
-let tower='<defs><g id="coupe"><path d="M-39 0Q-43 20 -23 23L-6 27 Q0 29 -2 61Q-3 69 -20 71Q-25 76 0 76T20 71Q3 69 2 61L2 36Q2 26 13 26L28 22Q42 19 39 0Z" fill="#102446"/><path d="M-36 6Q-39 22 0 23Q38 22 36 6Z" fill="#f7cd83" stroke="none" opacity=".87"/><ellipse rx="39" ry="6"/><path d="M-33 4v8m4 -7v5m5 -4v5m51 -7v8m-49 5q14 4 32 2M-11 70l8 -1"/></g></defs>'
+let tower='<defs><g id="coupe"><path d="M-39 0Q-43 20 -23 23L-6 27 Q0 29 -2 61Q-3 69 -20 71Q-25 76 0 76T20 71Q3 69 2 61L2 36Q2 26 13 26L28 22Q42 19 39 0Z" fill="#102446"/><path d="M-36 6Q-39 22 0 23Q38 22 36 6Z" fill="#8ad5ff" stroke="none" opacity=".87"/><ellipse rx="39" ry="6"/><path d="M-33 4v8m4 -7v5m5 -4v5m51 -7v8m-49 5q14 4 32 2M-11 70l8 -1"/></g></defs>'
 for(const [x,y] of [[95,244],[170,244],[57,258],[210,258],[119,269],[74,282],[159,282],[133,177],[94,194],[172,194],[133,119]]){
  tower+='<g transform="translate('+x+' '+y+')"><use href="#coupe"/>'
  for(let j=0;j<7;j++)tower+='<circle class="bubble" cx="'+(-26+9*j)+'" cy="13" r="'+(1+j%3*.45)+'" style="animation-delay:-'+(x+j*1.78)%2+'s"/>'
  tower+='</g>'
 }
-tower+='<path d="M12 8L31 20Q39 24 96 24V42Q42 39 29 44L7 52M28 20Q21 32 29 43M34 23Q29 31 34 36M83 26V39M92 26V37M99 23Q105 33 100 43"/><path stroke="#ffe1a0" stroke-width="4" d="M104 36 Q129 44 130 117"/><path class="flow" stroke-width="2.5" d="M106 32Q137 51 134 117"/><path d="M109 114l-4 -6m45 6 6 -8m-9 4 1 -5" />'
-ornament(11,'cascade','0 0 270 370','<g fill="none" stroke="#fff5df" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75">'+tower+'</g>')
-document.querySelector('[id="40"] figure').append(document.querySelector('.cascade'))
+tower+='<path d="M12 8L31 20Q39 24 96 24V42Q42 39 29 44L7 52M28 20Q21 32 29 43M34 23Q29 31 34 36M83 26V39M92 26V37M99 23Q105 33 100 43"/><path stroke="#a5e2ff" stroke-width="4" d="M104 36 Q129 44 130 117"/><path class="flow" stroke-width="2.5" d="M106 32Q137 51 134 117"/><path d="M109 114l-4 -6m45 6 6 -8m-9 4 1 -5" />'
+ornament(11,'cascade','0 0 270 370','<g fill="none" stroke="#e6f8ff" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75">'+tower+'</g>')
+pages[11].querySelector("div").append(document.querySelector(".cascade"))
+const toc=document.querySelector('#toc'),contents=document.querySelector('#contents')
+const menuNames=[['Начало','Kiketi Farm','Программа дня','Дом у озера','Творческая мастерская','Мастер-классы','Свободное время','Теплица','Glitter Bar','Winter Bar','У костра','Ужин и вечеринка','Перед поездкой'],['Home','Kiketi Farm','Schedule','Lake House','Creative Workshop','Workshops','Free time','The Greenhouse','Glitter Bar','Winter Bar','Fireplace','Dinner and dancing','Before you go']]
+const farewell=document.createElement('div')
+farewell.className='farewell'
+const mapLinks=[1,12].map(i=>{
+ const a=document.createElement('a')
+ a.target='_blank';a.rel='noopener';a.className='mapLink'
+ if(i===1)pages[1].querySelector('.program').after(a)
+ else pages[12].querySelector('h2').after(a)
+ return a
+})
+pages[12].querySelector('footer').before(farewell)
+function translateExtras(){
+ const en=document.documentElement.lang==='en'
+ toc.innerText=en?'☰ Menu':'☰ Меню'
+ farewell.textContent=en?'Happy New Year, Gurtam!':'С Новым годом, Gurtam!'
+ mapLinks.forEach(a=>{a.href='map.html'+(en?'?lang=en':'');a.textContent=en?'Kiketi Farm map ↗':'Карта Kiketi Farm ↗'})
+}
+translateExtras()
+document.querySelectorAll('#languages button').forEach(b=>b.addEventListener('click',translateExtras))
+toc.onclick=()=>{
+ const en=document.documentElement.lang==='en'
+ contents.innerHTML='<button class="closeMenu" aria-label="'+(en?'Close':'Закрыть')+'">×</button><h2>'+(en?'Menu':'Меню')+'</h2>'
+ contents.firstChild.onclick=()=>contents.close()
+ menuNames[+en].forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=String(i+1).padStart(2,'0')+'　'+name
+ if(current===i&&!site.hidden)b.className='here'
+ b.onclick=()=>{contents.close();if(site.hidden)home(true);show(i)}
+ contents.append(b)
+ })
+ contents.append(mapLinks[0].cloneNode(true))
+ contents.showModal()
+}
+contents.onclick=e=>{if(e.target===contents&&e.clientX<contents.getBoundingClientRect().left||e.target===contents&&e.clientX>contents.getBoundingClientRect().right)contents.close()}
+const picnic=document.querySelector('#hearth')
+const guest=(woman)=>'<g transform="'+(woman?'translate(540 0) scale(-1 1)':'')+'"><rect x="39" y="205" width="118" height="40" rx="19" fill="#4d83c5"/><circle cx="60" cy="225" r="17" fill="#9fccfa"/><circle cx="60" cy="225" r="10" stroke="#649bd6" fill="none"/><path d="M109 193L153 162Q174 151 179 177L188 218H151L146 192L121 211H81Z" fill="#639ee5"/><path d="M149 216L190 213L209 229Q215 239 194 237L149 232Z" fill="#ebfaff"/><path d="M72 90Q71 61 101 57Q122 58 127 81L134 91L126 94Q124 111 106 109V124H81Z" fill="#cde9ff"/><path d="M67 95Q65 51 97 51Q122 48 128 75L91 86L87 109Z" fill="'+(woman?'#fff':'#6eafff')+'"/><circle cx="72" cy="57" r="10" fill="#d5edff"/><circle cx="118" cy="83" r="2.5" fill="#14366f"/><path d="M115 98q4 4 10 0" stroke="#14366f" fill="none" stroke-width="2"/>'+(woman?'<path d="M83 80Q88 107 109 123L73 154Q51 114 83 80" fill="#2253a0"/>':'')+'<path d="M78 104Q43 130 57 188Q69 218 116 198L131 118Z" fill="'+(woman?'#5595ec':'#acd9ff')+'"/><path d="M76 99L126 109L122 126L97 120L92 171L70 170Z" fill="#e9f8ff"/><path d="M76 135L95 139M75 143L94 147" stroke="#5c98d8" stroke-width="3"/><path d="M108 139Q123 162 185 142" stroke="'+(woman?'#84bcff':'#e6f5ff')+'" stroke-width="31" stroke-linecap="round" fill="none"/><g class="stick"><path d="M190 144L255 100" stroke="#c6e8ff" stroke-width="3"/><rect x="245" y="94" width="20" height="15" rx="5" fill="white" transform="rotate(-32 255 100)"/><ellipse cx="196" cy="141" rx="11" ry="8" fill="#8ac6ff"/></g></g>'
+picnic.innerHTML='<svg viewBox="0 0 540 255" aria-hidden="true"><ellipse cx="270" cy="235" rx="247" ry="9" fill="#4584c5" opacity=".34"/>'+guest(false)+guest(true)+'<path class="mist" d="M269 138C330 72 203 96 280 38Q306 21 277 6" fill="none" stroke="#bceaff" stroke-width="9" stroke-linecap="round"/><path class="blaze" fill="#62aeff" d="M217 191Q206 165 253 137L246 114Q286 133 291 161L306 137Q337 172 319 191Z"/><path class="blaze inner" fill="#e6f9ff" d="M241 190Q228 173 270 144L272 170L291 159Q310 177 297 190Z"/><path d="M213 190H327Q317 225 270 225Q227 225 213 190M251 217L244 236M291 217L298 236" stroke="#b6dcff" stroke-width="5" fill="#427bd2"/></svg>'
