@@ -115,3 +115,44 @@ nav div{gap:2vw}
 .nightMode #marks:before{background:#081b45c9}
 #marks{isolation:isolate}
 @media(max-width:800px){#marks:before{inset:0 -5px}}
+#hearth{height:clamp(105px,15vh,185px);margin-top:12px}
+.cascade{position:absolute;left:3%;bottom:5%;height:56%;width:auto;pointer-events:none;filter:drop-shadow(0 1px 4px #041327)}
+.flow{stroke-dasharray:12 5 3 7;animation:pour .64s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-54}}
+.bubble{animation:foam 1.8s ease-out infinite;fill:#ffe7af;stroke:none}
+@keyframes foam{0%,100%{opacity:0}20%,64%{opacity:1}100%{translate:2px -28px}}
+.scene [id="40"],.scene [id="38"]{padding-top:90px}
+@media(min-width:801px){
+ .scene article,.scene section,.scene #info{width:86vw;max-width:none;font-size:clamp(18px,1.32vw,36px);line-height:1.48}
+ .scene .row:not(.album)>div{width:49%}
+ .scene .row>figure{width:48%}
+ .scene .row:not(.album) figure img{height:clamp(405px,min(46vw,65vh),1250px)}
+ .scene .album>figure{width:100%}
+ .scene:has(.album:not(#night)) .album{width:79vw}
+ .scene .album p,.scene .album:not(#night) p{max-width:66vw}
+ .scene .track img{height:min(44vh,33vw)}
+ .scene .grid img{height:min(27vh,19vw)}
+ .scene .grid h3{font-size:clamp(35px,3vw,82px)}
+ .scene h2,.scene .album h2,#plan h2{font-size:clamp(62px,5.6vw,148px);margin: .23em 0 .38em}
+ .scene #place h2{font-size:clamp(43px,4.15vw,118px);line-height:1.17;margin:.22em 0 .4em}
+ .scene p{margin:.8em 0}
+ .scene #plan{width:72vw;max-width:none}
+ .line{grid-template-columns:23% 1fr;padding:1.4vh 0}
+ .scene .pill,.scene summary,.scene footer button{font-size:1em}
+ .scene .pill{padding:.6em 1.2em}
+ .scene details{padding:1em 0}
+ .scene .grid{gap:2vw}
+ .scene .date{font-size:clamp(15px,1.15vw,32px)}
+ #paper span,#read,#open{font-size:clamp(19px,1.5vw,36px)}
+ #pager{scale:clamp(1,calc(100vw / 1650px),1.45);transform-origin:bottom}
+}
+@media(max-width:800px){
+ .scene article,.scene section{font-size:18px;width:89vw;line-height:1.5}
+ .scene .line{font-size:16px}
+ .scene [id="40"]{padding-top:115px}
+ .scene [id="38"]{padding-top:82px}
+}
+.scene .album>div{width:100%}
+.scene .album p{margin-inline:auto}
+#place h2 em{white-space:nowrap}
+@media(min-width:801px){.scene #place h2{text-wrap:balance}}

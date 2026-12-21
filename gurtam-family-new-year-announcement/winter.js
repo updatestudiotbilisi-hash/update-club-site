@@ -53,7 +53,8 @@ function snow(t){
  ctx.clearRect(0,0,sky.width,sky.height)
  if(!site.hidden){
  if(current===2||current===11){sparkles(dt);return}
- if([3,6].includes(current))firEdges(t)
+ if(current===3)firEdges(t)
+ if(current===6)winterBerries(t)
  if(current===8){glitter(t);glitter(t+4500,true);return}
  if(current===10){fire(t);return}
  if([4,5,9].includes(current)){crystals(t);return}
@@ -76,9 +77,9 @@ function sparkles(dt){
  const w=sky.width,h=sky.height
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter'
  for(let side of [-1,1]){
- const x=w*(side===1?.93:.07),y=current===11?(w<760?112:h*.77):h*(w<760?.12:side>0?.62:.32)
+ const x=w*(.5+side*(current===11?.46:.43)),y=current===11?(side===1?Math.max(106,h*.15):h*.84):h*(w<760?.12:side>0?.62:.32)
  const size=current===11?Math.min(w*.08,94):Math.min(w*.115,145)
- ctx.strokeStyle='#b5d4ff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+side*size*.83,y+size*2.2);ctx.stroke()
+ ctx.strokeStyle='#b5d4ff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+side*size*.83,y+(current===11&&side===1?-1:1)*size*2.2);ctx.stroke()
  const halo=ctx.createRadialGradient(x,y,0,x,y,size)
  halo.addColorStop(0,'white');halo.addColorStop(.13,'#479dffad');halo.addColorStop(1,'#1036ee00')
  ctx.fillStyle=halo;ctx.fillRect(x-size,y-size,2*size,2*size)
@@ -250,9 +251,9 @@ function glitter(t,extra=false){
  ctx.restore()
 }
 function fire(t){
- const w=sky.width,h=sky.height,size=Math.min(w*.092,h*.18,148)
+ const slot=document.getElementById("hearth").getBoundingClientRect(),size=slot.height*.82
  ctx.save();ctx.globalAlpha=1
- ctx.translate(w<760?w-49:w*.933,w<760?131:h*.8)
+ ctx.translate(slot.left+slot.width/2,slot.bottom-size*.21)
  ctx.scale(size/100,size/100)
  const glow=ctx.createRadialGradient(0,-24,0,0,-24,145)
  glow.addColorStop(0,'#ff9233a1');glow.addColorStop(1,'#fa4b0000')
@@ -284,10 +285,47 @@ for(let i=0;i<32;i++){
  bulbs+='<g transform="translate('+x+' '+y+') rotate('+(u-.5)*46+')"><path d="M0 0V12" stroke="#bedaff" stroke-width="3"/><ellipse cy="19" rx="6" ry="10" style="color:'+['white','#75dfff','#497cff'][i%3]+';animation-delay:-'+i*.39+'s" fill="currentColor"/></g>'
 }
 ornament(7,'bulbs','0 0 1000 120',bulbs)
-let cups=''
-for(let side of [-1,1]){
- cups+='<g class="flute" style="--lean:'+(-side*17)+'deg" transform="translate('+(100+side*38)+' 110)"><g><path d="M-16 -94L-11 -48Q0 -23 11 -48L16 -94Z M0 -36V0 M-15 0H15" stroke="#e9f8ff" stroke-width="2" fill="#a4d4ff33"/><path fill="#f8cf83" d="M-12 -75H12L9 -49Q0 -27 -9 -49Z"/>'
- for(let j=0;j<7;j++)cups+='<circle cx="'+(Math.sin(j*8)*7)+'" cy="-50" r="1.5" fill="white" style="animation-delay:-'+j*.31+'s"/>'
- cups+='</g></g>'
+function winterBerries(t){
+ const w=sky.width,h=sky.height
+ ctx.save();ctx.globalAlpha=1
+ for(const side of [-1,1]){
+  ctx.save();ctx.translate(side>0?0:w,h*(side>0?.89:.74))
+  const scale=Math.min(w/1600,h/950)
+  ctx.scale(scale*side,scale)
+  ctx.rotate(.025*Math.sin(t/1800+side))
+  for(let j=0;j<3;j++){
+   ctx.save();ctx.translate(-38,40*j);ctx.rotate(.1+j*.2)
+   const length=530-173*j
+   ctx.strokeStyle='#375886';ctx.lineWidth=3
+   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(66,-145,-5,-length*.69,91,-length);ctx.stroke()
+   for(let i=1;i<12;i++){
+    const q=i/12,x=198*q*(1-q)**2-15*q*q*(1-q)+91*q**3,y=-435*q*(1-q)**2-length*(2.07*q*q*(1-q)+q**3)
+    ctx.save();ctx.translate(x,y);ctx.rotate((i%2?1:-1)*.72+.15*Math.cos(t/1200+i))
+    ctx.strokeStyle='#55779e';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-64);ctx.stroke()
+    for(let k=0;k<5;k++){
+     ctx.save();ctx.translate(0,-k*10-10);ctx.rotate((k%2?1:-1)*.59)
+     ctx.fillStyle=['#174a89','#648fc3','#a9c9eb','#396ba4','#8cb6e2'][k]
+     ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-16,-18,0,-43);ctx.quadraticCurveTo(12,-16,0,0);ctx.fill()
+     ctx.strokeStyle='white';ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(-1,-33);ctx.stroke();ctx.restore()
+    }
+    if(i%2)for(let k=0;k<3;k++){
+     ctx.beginPath();ctx.arc(10*Math.sin(k*2.1),-63+9*Math.cos(k*2.1),7,0,7)
+     ctx.fillStyle=k===1?'#2055aa':'#bad9ff';ctx.fill();ctx.strokeStyle='white';ctx.stroke()
+    }
+    ctx.restore()
+   }
+   ctx.restore()
+  }
+  ctx.restore()
+ }
+ ctx.restore()
 }
-ornament(11,'cups','0 0 200 125',cups)
+let tower='<defs><g id="coupe"><path d="M-39 0Q-43 20 -23 23L-6 27 Q0 29 -2 61Q-3 69 -20 71Q-25 76 0 76T20 71Q3 69 2 61L2 36Q2 26 13 26L28 22Q42 19 39 0Z" fill="#102446"/><path d="M-36 6Q-39 22 0 23Q38 22 36 6Z" fill="#f7cd83" stroke="none" opacity=".87"/><ellipse rx="39" ry="6"/><path d="M-33 4v8m4 -7v5m5 -4v5m51 -7v8m-49 5q14 4 32 2M-11 70l8 -1"/></g></defs>'
+for(const [x,y] of [[95,244],[170,244],[57,258],[210,258],[119,269],[74,282],[159,282],[133,177],[94,194],[172,194],[133,119]]){
+ tower+='<g transform="translate('+x+' '+y+')"><use href="#coupe"/>'
+ for(let j=0;j<7;j++)tower+='<circle class="bubble" cx="'+(-26+9*j)+'" cy="13" r="'+(1+j%3*.45)+'" style="animation-delay:-'+(x+j*1.78)%2+'s"/>'
+ tower+='</g>'
+}
+tower+='<path d="M12 8L31 20Q39 24 96 24V42Q42 39 29 44L7 52M28 20Q21 32 29 43M34 23Q29 31 34 36M83 26V39M92 26V37M99 23Q105 33 100 43"/><path stroke="#ffe1a0" stroke-width="4" d="M104 36 Q129 44 130 117"/><path class="flow" stroke-width="2.5" d="M106 32Q137 51 134 117"/><path d="M109 114l-4 -6m45 6 6 -8m-9 4 1 -5" />'
+ornament(11,'cascade','0 0 270 370','<g fill="none" stroke="#fff5df" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75">'+tower+'</g>')
+document.querySelector('[id="40"] figure').append(document.querySelector('.cascade'))
