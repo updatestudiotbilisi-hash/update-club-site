@@ -1,0 +1,293 @@
+const head=document.querySelector('header'),mail=document.querySelector('.mail'),motion=document.querySelector('#motion'),sky=document.querySelector('canvas'),ctx=sky.getContext('2d')
+let current=0, dark=[0,1,2,5,7,8,9,10,11], particles=[];let paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+const gate=document.querySelector('#invite'),site=document.querySelector('#site'),opener=document.querySelector('#open'),paper=document.querySelector('#paper'),read=document.querySelector('#read')
+const translations={"Место встречи": "Venue", "Программа": "Schedule", "Мастер-классы": "Workshops", "Вечер": "Evening", "Перед поездкой ↘": "Before you go ↘", "16 января 2027　 ✦　 Kiketi Farm": "16 January 2027　 ✦　 Kiketi Farm", "О месте встречи　↓": "Discover the venue　↓", "Вам письмо!": "You’ve got mail!", "Приглашаем вас на": "You’re invited to", "Читать дальше　→": "Read more　→", "16 января 2027 · Kiketi Farm": "16 January 2027 · Kiketi Farm", "Открыть приглашение": "Open invitation", "Суббота, 16 января": "Saturday, 16 January", "Давайте начнём Новый год с тёплой встречи": "Let’s start the New Year together", "на Kiketi Farm!": "at Kiketi Farm!", "Приглашаем вас провести вместе зимний день среди природы, уютных пространств и праздничных огней. Нас ждут вкусная еда, творческие мастер-классы, прогулки, горячие напитки у костра и вечер, наполненный музыкой, танцами и хорошей компанией.": "Join us for a winter day in the countryside. We’ll share a meal, try our hand at a craft and take a walk under the festive lights. Warm up by the fire with a hot drink, then spend the evening with music, dancing and good company.", "Kiketi Farm — загородное пространство в Кикети, примерно в 25 км от Тбилиси. Здесь можно отдохнуть от городской суеты, полюбоваться зимними пейзажами, прогуляться по территории и познакомиться с животными фермы.  От офиса ехать около часа.": "Kiketi Farm is about 25 km from Tbilisi, an hour’s drive from the office. Take a break from the city, explore the grounds, enjoy the winter scenery and meet the farm animals.", "Посмотреть программу　↓": "View the schedule　↓", "Программа дня": "Schedule", "Сбор в офисе Gurtam.": "Meet at the Gurtam office.", "Выезд организованным трансфером.": "The shuttle leaves the office.", "Прибытие на Kiketi Farm, знакомство с площадкой и обед в доме у озера.": "Arrive at Kiketi Farm, explore the grounds and have lunch at the Lake House.", "Творческие мастер-классы.": "Creative workshops.", "Свободное время для прогулок, общения, фотографий и переодевания.": "Free time to walk, chat, take photos or change for the evening.", "Переход в теплицу, Glitter Bar, горячий бар, отдых у огня, лёгкие закуски и первая часть вечерней программы.": "Head to the Greenhouse for the Glitter Bar, hot drinks, fireside seating, light snacks and the start of the evening programme.", "Праздничный ужин.": "Festive dinner.", "После ужина": "After dinner", "Развлекательная программа с ведущим, DJ-сет и дискотека.": "Entertainment with our host, followed by a DJ set and dancing.", "22:00 и 00:00": "22:00 and 00:00", "Два обратных трансфера в Тбилиси.": "Two return shuttles to Tbilisi.", "Первую часть дня проведём в уютном загородном доме с видом на озеро. Здесь нас ждут сытный обед, приятная музыка, знакомство с площадкой и время, чтобы спокойно пообщаться и настроиться на праздник.": "Our day begins in a cosy country house overlooking the lake. Enjoy a hearty lunch and music as we settle in, catch up and get to know the farm.", "После обеда отправимся в мастерскую. Под руководством мастеров каждый сможет попробовать что-то новое, отвлечься от привычных задач и создать своими руками вещь, которая останется на память об этом дне.": "After lunch, we’ll head to the workshop. Our instructors will guide you through a new craft so you can take home something you made yourself.", "Авторский блокнот": "Handbound notebook", "Познакомимся с техникой ручного книжного переплёта и создадим собственный блокнот, оформив обложку с помощью декоративных материалов, сухоцветов и штампов.": "Learn the basics of bookbinding and make your own notebook. Decorate the cover with dried flowers, stamps and other embellishments.", "Открытка с сухоцветами": "Pressed flower card", "Соберём декоративную открытку из натуральных засушенных цветов и растений. Её можно дополнить личным пожеланием, подарить близкому человеку или использовать как праздничное украшение.": "Arrange dried flowers and leaves on a card. Add a personal message for someone special or keep it as a holiday decoration.", "Кожаный кошелёк": "Leather wallet", "Освоим основные приёмы работы с натуральной кожей и самостоятельно изготовим компактный кошелёк — практичный аксессуар ручной работы. Продолжительность мастер-класса — до одного часа.": "Learn how to work with genuine leather and make a compact wallet to take home. This workshop takes up to an hour.", "Мастер-классы будут проходить одновременно в трёх группах, поэтому каждый участник сможет посетить один из них. При регистрации можно отметить одну или несколько интересующих тематик либо выбрать вариант «Любой мастер-класс». Организаторы сформируют группы с учётом предпочтений и количества мест.": "The three workshops run at the same time, so each guest can attend one. When registering, select one or more activities you like or choose “Any workshop”. The organisers will assign groups based on your preferences and available places.", "Свободное время": "Free time", "После мастер-классов можно прогуляться по территории, полюбоваться природой, посмотреть на животных фермы, сделать фотографии или просто пообщаться. Если вы хотите сменить образ к вечерней части, в это время можно воспользоваться комнатой для переодевания.": "Explore the grounds, meet the animals, take photos or spend time with friends. A changing room will be available if you’d like to dress up for the evening.", "С 18:00": "From 18:00", "С 18:00 перемещаемся в теплицу — основное пространство нашей вечерней программы. Здесь будут работать несколько зон, на столах появятся лёгкие закуски, зазвучит музыка, а ведущий поможет создать праздничное настроение.": "At 18:00 we’ll move to the Greenhouse, our main venue for the evening. Explore the different areas, enjoy light snacks and listen to music as our host gets the evening started.", "В теплице": "Inside the Greenhouse", "В барной зоне можно будет немного похулиганить с образами: украсить себя блёстками, создать забавные или нарядные аксессуары и добавить праздничных деталей к своему наряду. Отличный повод сделать яркие фотографии и подготовиться к вечеру.": "Play with glitter, make a fun accessory and add a little sparkle to your outfit. It’s a great spot for photos before dinner.", "На террасе": "On the terrace", "На открытой террасе вас ждёт горячий бар с ароматным глинтвейном, травяным чаем и другими согревающими напитками. Будут и алкогольные, и безалкогольные напитки — каждый сможет выбрать то, что ему по вкусу.": "Enjoy mulled wine, herbal tea and other warming drinks on the open terrace. Both alcoholic and non-alcoholic options will be available.", "У костра": "By the fire", "Рядом с террасой будет работать зона отдыха у живого огня. Можно укутаться в плед, согреться, взять горячий напиток и провести время за неспешным разговором на свежем воздухе. Горячий бар и зона у костра будут открыты и после ужина, до конца вечерней программы.": "Grab a blanket and a hot drink and settle in for a chat by the fire next to the terrace. The Winter Bar and fireside seating will stay open until the end of the evening.", "С 19:00": "From 19:00", "Праздничный ужин и вечеринка": "Dinner and dancing", "В 19:00 соберёмся все вместе в главном зале теплицы за праздничным ужином. После него продолжим вечер с ведущим: нас ждут развлекательная программа, DJ-сет, танцы и дискотека.": "At 19:00 we’ll gather for dinner in the main hall of the Greenhouse. Afterwards, our host will lead the entertainment, followed by a DJ set and dancing.", "Танцевать, участвовать в активностях, общаться с коллегами или возвращаться к огню за чашкой горячего напитка — выбирайте свой ритм. Музыкальное сопровождение будет во всех локациях, а ведущий и фотограф будут с нами на протяжении мероприятия. Можно будет сделать индивидуальные и совместные фотографии на память о празднике.": "Dance, join an activity, catch up with colleagues or head back to the fire for another hot drink. There’ll be music throughout the venue. Our host and photographer will be with us all day, so you can get solo and group photos.", "Перед поездкой": "Before you go", "Одежда и обувь": "Clothing and footwear", "Часть программы проходит на свежем воздухе. В Кикети может быть прохладно, возможен снег, поэтому рекомендуем тёплую, удобную одежду, обувь для прогулок и несколько слоёв, чтобы комфортно чувствовать себя как на улице, так и в помещениях.": "Some activities take place outdoors. Kiketi can be chilly and it may snow. Wear comfortable walking shoes and warm layers you can adjust when moving indoors and out.", "Праздничный образ": "Evening outfit", "Если хочется нарядиться к ужину и дискотеке, берите с собой сменную одежду. На площадке будет отдельная комната, где можно переодеться и оставить личные вещи.": "Bring a change of clothes if you’d like to dress up for dinner and dancing. There’s a separate room where you can change and leave your belongings.", "Трансфер": "Shuttle service", "Сбор в офисе Gurtam в 13:00, выезд в 13:30. Если добираетесь самостоятельно, приезжайте к 14:30. Обратно можно будет отправиться в 22:00 или в полночь (00:00). Выбрать удобное время возвращения можно будет непосредственно на мероприятии.": "Meet at the Gurtam office at 13:00 for a 13:30 departure. If you’re travelling independently, please arrive by 14:30. Return shuttles leave at 22:00 and midnight (00:00). You can choose your return time at the event.", "На фотографиях и визуализациях показаны варианты оформления. Декор и погода в день встречи могут отличаться.": "Photos and illustrations show possible arrangements. Decorations and weather may vary on the day.", "Наверх ↑": "Back to top ↑", "Предыдущее фото": "Previous photo", "Следующее фото": "Next photo", "Создание авторского блокнота": "Handbound notebook", "Создание открыток с сухоцветами": "Pressed flower card", "Изготовление кожаного кошелька": "Leather wallet", "Вернуться к письму": "Back to invitation"}
+const nodes=[],walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+while(walk.nextNode()){
+ const n=walk.currentNode,key=n.data.trim()
+ if(translations[key])nodes.push([n,'data',n.data,n.data.replace(key,translations[key])])
+}
+for(const el of document.querySelectorAll('[alt],[aria-label]'))for(const key of ['alt','ariaLabel']){
+ const value=el[key]
+ if(translations[value])nodes.push([el,key,value,translations[value]])
+}
+function language(lang){
+ document.documentElement.lang=lang
+ for(const [el,key,ru,en] of nodes)el[key]=lang==='en'?en:ru
+ document.querySelectorAll('#languages button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang))
+ update()
+}
+document.querySelectorAll('#languages button').forEach(b=>b.onclick=()=>language(b.lang))
+opener.onclick=()=>{
+ mail.classList.add('open')
+ opener.setAttribute('aria-expanded','true')
+ opener.hidden=true
+ paper.hidden=false
+ read.focus({preventScroll:true})
+}
+function home(enter){
+ document.body.classList.remove("nightMode")
+ site.hidden=!enter
+ gate.hidden=enter
+ document.body.classList.toggle('inside',enter)
+ window.scrollTo({top:0,behavior:'instant'})
+ if(enter)show(0);else read.focus({preventScroll:true})
+}
+read.onclick=()=>home(true)
+document.querySelector('#back').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);home(false)}
+for(let [x,y,n,size] of [[9,21,8,54],[84,57,6,73],[89,61,4,36],[21,56,5,42],[69,17,4,30],[79,66,8,32],[15,47,4,23]]){
+ let el=document.createElement('span'),p=[]
+ for(let j=0;j<n*2;j++){let a=Math.PI*j/n,r=j%2?10:50;p.push((50+Math.sin(a)*r)+'% '+(50-Math.cos(a)*r)+'%')}
+ el.className='glint'
+ el.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'px;height:'+size+'px;clip-path:polygon('+p+');animation-delay:-'+x/11+'s'
+ head.append(el)
+}
+const rnd=Math.random,flakes=Array.from({length:130},()=>[rnd(),rnd(),rnd()*2+.6,rnd()*6])
+function resize(){sky.width=innerWidth;sky.height=innerHeight}
+resize();addEventListener('resize',resize)
+let last=0,frame
+function snow(t){
+ if(!paused)frame=requestAnimationFrame(snow)
+ if(t-last<32)return
+ let dt=Math.min(55,t-last);last=t
+ ctx.clearRect(0,0,sky.width,sky.height)
+ if(!site.hidden){
+ if(current===2||current===11){sparkles(dt);return}
+ if([3,6].includes(current))firEdges(t)
+ if(current===8){glitter(t);glitter(t+4500,true);return}
+ if(current===10){fire(t);return}
+ if([4,5,9].includes(current)){crystals(t);return}
+ }
+ ctx.fillStyle=site.hidden||dark.includes(current)?'white':'#80b1ef'
+ for(let [x,y,r,a] of flakes.slice(0,Math.min(130,sky.width/6))){
+ ctx.beginPath();ctx.globalAlpha=ctx.fillStyle==="#ffffff"?.18+r*.18:.07+r*.065;ctx.arc(x*sky.width+18*Math.sin(t/2200+a),((y*sky.height+elapsed*r/48)%(sky.height+10))-5,r,0,7);ctx.fill()
+ }
+ elapsed+=dt
+}
+let elapsed=0
+function update(){
+ document.body.classList.toggle('paused',paused)
+ motion.textContent=paused?'▶':'Ⅱ'
+ motion.setAttribute('aria-label',document.documentElement.lang==='en'?(paused?'Play animations':'Pause animations'):(paused?'Включить анимацию':'Остановить анимацию'))
+ cancelAnimationFrame(frame);if(!paused)frame=requestAnimationFrame(snow)
+}
+motion.onclick=()=>{paused=!paused;update()};language(new URLSearchParams(location.search).get('lang')==='en'?'en':'ru')
+function sparkles(dt){
+ const w=sky.width,h=sky.height
+ ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='lighter'
+ for(let side of [-1,1]){
+ const x=w*(side===1?.93:.07),y=current===11?(w<760?112:h*.77):h*(w<760?.12:side>0?.62:.32)
+ const size=current===11?Math.min(w*.08,94):Math.min(w*.115,145)
+ ctx.strokeStyle='#b5d4ff';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+side*size*.83,y+size*2.2);ctx.stroke()
+ const halo=ctx.createRadialGradient(x,y,0,x,y,size)
+ halo.addColorStop(0,'white');halo.addColorStop(.13,'#479dffad');halo.addColorStop(1,'#1036ee00')
+ ctx.fillStyle=halo;ctx.fillRect(x-size,y-size,2*size,2*size)
+ for(let i=0;i<10;i++){
+ const a=rnd()*Math.PI*2,v=(.2+rnd())*size/440
+ particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,age:0,life:130+rnd()*530,color:rnd()<.6?'#a9dfff':'#fff'})
+ }
+ }
+ particles=particles.filter(p=>(p.age+=dt)<p.life)
+ for(const p of particles){
+ ctx.globalAlpha=(1-p.age/p.life)*(.55+.45*rnd());ctx.lineWidth=.6+rnd();ctx.strokeStyle=p.color
+ ctx.beginPath();ctx.moveTo(p.x,p.y);p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*.00027
+ ctx.lineTo(p.x,p.y);ctx.stroke()
+ if(rnd()<.22){ctx.fillStyle='#fff';ctx.fillRect(p.x,p.y,2,2)}
+ }
+ ctx.restore()
+}
+const pages=[...site.querySelectorAll('header,article,section')]
+pages[12].append(site.querySelector('footer'))
+const scenes=pages.map((page,i)=>{
+ const box=document.createElement('div')
+ box.className='scene'+(dark.includes(i)?' navy':'')+(i===2?' showtime':'')
+ box.inert=true;box.append(page);site.append(box)
+ page.tabIndex=-1
+ if([3,6,7].includes(i)){
+ page.classList.add('album')
+ const f=page.querySelector('figure'),list=f.dataset.list.split(' '),track=document.createElement('div')
+ track.className='track'
+ list.forEach(n=>{const img=f.querySelector('img').cloneNode();img.src=n+'.jpg';track.append(img)})
+ f.querySelector('img').replaceWith(track)
+ f.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
+ const step=track.children[1].offsetLeft-track.children[0].offsetLeft,max=track.scrollWidth-track.clientWidth
+ track.scrollTo({left:k?(track.scrollLeft>=max-2?0:track.scrollLeft+step):(track.scrollLeft<=2?max:track.scrollLeft-step),behavior:paused?'instant':'smooth'})
+ })
+ page.append(f)
+ }
+ return box
+})
+const bar=document.createElement('div')
+bar.id='pager';bar.innerHTML='<button>←</button><span aria-live="polite"></span><button>→</button>'
+site.append(bar)
+const [prev,next]=bar.querySelectorAll('button')
+function labels(){
+ const en=document.documentElement.lang==='en'
+ prev.setAttribute('aria-label',en?'Previous screen':'Предыдущий экран')
+ next.setAttribute('aria-label',en?'Next screen':'Следующий экран')
+}
+labels();document.querySelectorAll('#languages button').forEach(b=>b.addEventListener('click',labels))
+function show(i){
+ if(!pages[i])return
+ current=i;particles=[];document.body.classList.toggle("nightMode",dark.includes(i))
+ scenes.forEach((box,k)=>{
+ box.inert=k!==i;box.classList.toggle('active',k===i)
+ })
+ scenes[i].scrollTop=0
+ pages[i].focus({preventScroll:true})
+ bar.querySelector('span').textContent=String(i+1).padStart(2,'0')+' / '+pages.length
+ prev.disabled=!i;next.disabled=i===pages.length-1
+ ctx.clearRect(0,0,sky.width,sky.height)
+ if(paused)snow(last+40)
+}
+prev.onclick=()=>show(current-1);next.onclick=()=>show(current+1)
+site.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();show(pages.findIndex(p=>p.id===a.hash.slice(1)))})
+function edge(d){const box=scenes[current];return d>0?box.scrollTop+box.clientHeight>=box.scrollHeight-3:box.scrollTop<3}
+let lock=0,amount=0,lastWheel=0
+site.addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+ const t=performance.now(),d=Math.sign(e.deltaY)
+ if(t-lastWheel>160)amount=0
+ lastWheel=t
+ if(t<lock){e.preventDefault();lock=t+160>lock?t+160:lock;return}
+ if(!edge(d))return
+ e.preventDefault()
+ amount+=e.deltaY*(e.deltaMode?24:1)
+ if(Math.abs(amount)>36){show(current+d);lock=t+650;amount=0}
+},{passive:false})
+let touch
+site.addEventListener('touchstart',e=>{const p=e.touches[0];touch=[p.clientX,p.clientY,edge(1),edge(-1)]},{passive:true})
+site.addEventListener('touchend',e=>{
+ if(!touch)return
+ let x=touch[0]-e.changedTouches[0].clientX,y=touch[1]-e.changedTouches[0].clientY
+ if(Math.abs(y)>55&&Math.abs(y)>Math.abs(x)&&touch[y>0?2:3])show(current+Math.sign(y))
+ touch=null
+},{passive:true})
+addEventListener('keydown',e=>{
+ if(site.hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ let d=['ArrowRight','ArrowDown','PageDown'].includes(e.key)?1:['ArrowLeft','ArrowUp','PageUp'].includes(e.key)?-1:0
+ if(d&&(edge(d)||['ArrowRight','ArrowLeft'].includes(e.key))){e.preventDefault();show(current+d)}
+})
+const pine=document.createElement('canvas')
+pine.width=720;pine.height=1140
+function paintPine(){
+ const c=pine.getContext('2d')
+ c.scale(2,2)
+ function line(x,y,u,v,width,color){
+  c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()
+ }
+ function twig(x,y,angle,length,depth){
+  c.save();c.translate(x,y);c.rotate(angle)
+  line(0,0,length,0,depth*2+1,'#244b8b')
+  if(depth){
+   for(let i=1;i<=6;i++){
+    for(let side of [-1,1])twig(length*i/7,0,side*(.82-i*.055),length*(.52-i*.04),depth-1)
+   }
+  }else{
+   for(let i=0;i<length;i+=1.5){
+    for(let side of [-1,1]){
+     const l=(12+rnd()*16)*(1-i/length*.5)
+     line(i,0,i+l,side*l*(.4+rnd()*.7),1+rnd(),['#154786','#2162aa','#5798d6','#90c6ff'][Math.floor(rnd()*4)])
+    }
+   }
+   for(let i=0;i<length;i+=6){
+    line(i,-3,i+11,-10,2+rnd()*5,'#d7edff')
+    line(i,-5,i+11,-12,2+rnd()*4,'#fff')
+   }
+  }
+  c.restore()
+ }
+ twig(-48,5,.84,395,2)
+ twig(-80,124,1.11,334,2)
+ twig(-30,4,.34,302,2)
+}
+paintPine()
+function firEdges(t){
+ const w=sky.width,h=sky.height
+ for(const side of [1,-1]){
+  const size=Math.min(w*(w<760?.24:.215),h*.43)
+  ctx.save();ctx.globalAlpha=1
+  ctx.translate(side===1?0:w,side===1?0:36)
+  ctx.scale(side,1);ctx.rotate(.038*Math.sin(t/1350+side*2))
+  ctx.drawImage(pine,-size*.13,0,size,size*1.58)
+  ctx.translate(-size*.08,h*.49);ctx.rotate(.16+.04*Math.sin(t/960))
+  ctx.drawImage(pine,0,0,size*.64,size*1.1);ctx.restore()
+ }
+}
+function crystals(t){
+ ctx.save();ctx.strokeStyle='white'
+ for(let [x,y,r,a] of flakes.slice(0,sky.width<700?32:85)){
+  const X=x*sky.width+18*Math.sin(a+t/1700),Y=(y*sky.height+t*r/70)%(sky.height+50)-25
+  const radius=(current===5?3:5)*r
+  ctx.save();ctx.translate(X,Y);ctx.rotate(a+t/4200)
+  ctx.globalAlpha=(X<sky.width*.1||X>sky.width*.9||Y<95)?.72:.24
+  ctx.lineWidth=Math.max(1,radius*.108)
+  ctx.beginPath()
+  for(let i=0;i<6;i++){
+   ctx.rotate(Math.PI/3);ctx.moveTo(0,0);ctx.lineTo(0,radius)
+   for(let side of [-1,1]){ctx.moveTo(0,radius*.56);ctx.lineTo(side*radius*.24,radius*.8)}
+  }
+  ctx.stroke();ctx.restore()
+ }
+ ctx.restore()
+}
+function glitter(t,extra=false){
+ ctx.save()
+ for(let [x,y,r,a] of flakes){
+  const X=sky.width*(extra?1-x:x),Y=sky.height*(extra?1-y:y)
+  const k=(1+Math.sin(a*8+t/(340+r*160)))/2
+  ctx.save();ctx.translate(X,Y);ctx.rotate(a+t/7500)
+  ctx.globalAlpha=k*(x<.12||x>.88||y<.15||y>.87?.99:.39)
+  ctx.fillStyle=a>3?'#84caff':'white'
+  ctx.shadowColor='#78bfff';ctx.shadowBlur=10
+  const L=(a>3?8:3)*k*r
+  ctx.beginPath()
+  for(let i=0;i<8;i++){
+   const l=i%2?L*.19:L;ctx.lineTo(Math.sin(i*Math.PI/4)*l,Math.cos(i*Math.PI/4)*l)
+  }
+  ctx.fill();ctx.restore()
+ }
+ ctx.restore()
+}
+function fire(t){
+ const w=sky.width,h=sky.height,size=Math.min(w*.092,h*.18,148)
+ ctx.save();ctx.globalAlpha=1
+ ctx.translate(w<760?w-49:w*.933,w<760?131:h*.8)
+ ctx.scale(size/100,size/100)
+ const glow=ctx.createRadialGradient(0,-24,0,0,-24,145)
+ glow.addColorStop(0,'#ff9233a1');glow.addColorStop(1,'#fa4b0000')
+ ctx.fillStyle=glow;ctx.fillRect(-150,-175,300,300)
+ for(const sign of [-1,1]){
+  ctx.save();ctx.rotate(sign*.25);ctx.fillStyle='#733f39';ctx.fillRect(-45,0,90,14)
+  ctx.fillStyle='#d58b55';ctx.beginPath();ctx.ellipse(sign*44,7,5,7,0,0,7);ctx.fill();ctx.restore()
+ }
+ for(let i=0;i<12;i++){
+  const x=Math.sin(i*7)*24,H=(80-i*4+Math.sin(t/130+i*17)*12)*(1-Math.abs(x)/60),s=Math.sin(t/190+i*31)*12
+  ctx.beginPath();ctx.moveTo(x-14,0)
+  ctx.bezierCurveTo(x-26,-H*.5,x+s+8,-H*.65,x+s,-H)
+  ctx.bezierCurveTo(x+s+9,-H*.6,x+26,-H*.4,x+13,0)
+  ctx.fillStyle=i<5?'#ff6021':i<9?'#ffac27':'#fff5b0';ctx.fill()
+ }
+ for(let i=0;i<19;i++){
+  const k=(t/2000+i*.17)%1;ctx.globalAlpha=1-k;ctx.fillStyle='#ffe89b';ctx.fillRect(26*Math.sin(i*4+k*6),-35-110*k,2,3)
+ }
+ ctx.restore()
+}
+function ornament(i,cls,view,html){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('class',cls);svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox',view)
+ if(cls==='bulbs')svg.setAttribute('preserveAspectRatio','none');svg.innerHTML=html;scenes[i].prepend(svg)
+}
+let bulbs='<path d="M0 0 Q250 150 500 0 Q750 150 1000 0" stroke="#90b6f8" fill="none" stroke-width="2"/>'
+for(let i=0;i<32;i++){
+ const u=(i%16+.5)/16,x=500*(u+Math.floor(i/16)),y=300*u*(1-u)
+ bulbs+='<g transform="translate('+x+' '+y+') rotate('+(u-.5)*46+')"><path d="M0 0V12" stroke="#bedaff" stroke-width="3"/><ellipse cy="19" rx="6" ry="10" style="color:'+['white','#75dfff','#497cff'][i%3]+';animation-delay:-'+i*.39+'s" fill="currentColor"/></g>'
+}
+ornament(7,'bulbs','0 0 1000 120',bulbs)
+let cups=''
+for(let side of [-1,1]){
+ cups+='<g class="flute" style="--lean:'+(-side*17)+'deg" transform="translate('+(100+side*38)+' 110)"><g><path d="M-16 -94L-11 -48Q0 -23 11 -48L16 -94Z M0 -36V0 M-15 0H15" stroke="#e9f8ff" stroke-width="2" fill="#a4d4ff33"/><path fill="#f8cf83" d="M-12 -75H12L9 -49Q0 -27 -9 -49Z"/>'
+ for(let j=0;j<7;j++)cups+='<circle cx="'+(Math.sin(j*8)*7)+'" cy="-50" r="1.5" fill="white" style="animation-delay:-'+j*.31+'s"/>'
+ cups+='</g></g>'
+}
+ornament(11,'cups','0 0 200 125',cups)
