@@ -293,3 +293,17 @@ body:not(.nightMode) #marks:before{background:#f2f8ffe6}
 }
 .scene [id="40"] :is(h2,p,b){text-shadow:0 1px 4px #061631,0 0 9px #061631}
 @media(max-width:800px){.scene [id="40"] .cascade{height:100%;opacity:.29}}
+#controls{position:fixed;top:18px;right:4vw;display:flex;align-items:center;gap:10px;z-index:15}
+#controls #toc,#controls #languages{position:static;height:41px}
+header nav{padding-right:225px}
+@media(max-width:1320px){header nav div{display:none}}
+@media(max-width:520px){
+ #controls{right:9px;gap:5px}
+ #controls #toc{padding:0 9px;font-size:13px}
+ #languages button{width:34px}
+}
+@media(max-width:380px){
+ #controls #toc{width:39px;overflow:hidden;white-space:nowrap;font-size:0}
+ #controls #toc:before{content:"☰";font-size:18px}
+ #marks{gap:3px}
+}
