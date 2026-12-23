@@ -78,3 +78,44 @@ button.magic,button.magic:hover{position:absolute;inset:0;display:block;width:10
 @keyframes gleam{0%,45%,100%{opacity:0;transform:scale(.15) rotate(-25deg)}68%{opacity:1;transform:scale(1.15) rotate(6deg)}86%{opacity:0;transform:scale(.25) rotate(35deg)}}
 @keyframes crown{0%,100%{opacity:.35;transform:scale(.64)}50%{opacity:1;transform:scale(1.22) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){button.magic{display:none}}
+
+/* Keep the handwriting aligned with the paper at every size. */
+article{--rule:60px;max-width:clamp(920px,67vw,1160px);padding:36px clamp(32px,4vw,78px);background-image:repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px),#8396a52e calc(var(--rule) - 1px) var(--rule)),linear-gradient(112deg,#fae9cc,#fffdf4 33%,#fff7e3)}
+article p,article h3,#age,#number{line-height:var(--rule);overflow-wrap:anywhere}
+article p{font-size:clamp(45px,3.5vw,54px);min-height:var(--rule);color:#173751;-webkit-text-stroke:.25px}
+article h3{font-size:clamp(34px,2.65vw,42px)}
+#age:empty{height:0}
+:lang(ka) article p{font-size:27px;line-height:var(--rule)}
+#list{min-height:46px;min-width:min(280px,48vw);padding-inline:12px}
+#help ul,#help>p,.closing p{max-width:970px}
+@media(min-width:761px){
+ body{font-size:clamp(22px,1.72vw,30px);line-height:1.45}
+ #list,button:not(aside button,.controls button,.magic),.btn,textarea{font-size:clamp(19px,1.4vw,24px)}
+ nav{font-size:clamp(16px,1.32vw,22px)}
+ .intro small,footer small,aside button{font-size:clamp(15px,1.1vw,19px)}
+ .tree p{margin:.75em 0}
+}
+@media(min-width:761px) and (max-width:1100px){
+ nav{padding-inline:6%;flex-wrap:wrap;gap:12px}
+ nav div{gap:14px;flex-wrap:wrap}
+ #about,.tree{display:flex;flex-direction:column;gap:10px}
+ #about>*,.tree>*{width:100%}.tree{flex-direction:column-reverse}.tree figure{max-width:540px}
+ .intro{top:25%}
+}
+@media(max-width:760px){
+ body{font-size:19px}
+ section,footer{padding-inline:7.5%}
+ article{--rule:46px;padding:32px 5% 25px}
+ article p{font-size:clamp(33px,9.4vw,38px);margin-bottom:20px}
+ article h3{font-size:clamp(22px,6.3vw,28px)}
+ :lang(ka) article p{font-size:19px}
+ #number,#age{font-size:18px}
+ .controls{gap:8px}.controls button{flex:none;width:44px;height:44px}
+ #list{min-width:0;width:calc(100% - 104px);max-width:none}
+ #help ul{padding-left:1em}
+ .btn,article button,.actions button{padding:15px 18px;font-size:17px}
+ h2,footer,dialog{overflow-wrap:anywhere}
+ nav div{flex-wrap:wrap;row-gap:8px}
+ #modal{padding:32px 20px;max-height:90dvh}
+ #modal h3{font-size:25px}
+}
