@@ -9,7 +9,7 @@ Aza Gugava|85|Glasses, +3.5 dioptres.
 Meskhi Vuriko|Name and age to be confirmed|Black flat boots, size 40.
 Joshi Tsutsa|94|Chocolate and other sweets for New Year.
 Mariam Simplashvili|67|A ring in size 19 and a chain bracelet.
-Khvicha Agniashvili|66|Warm black boots, size 43. Thank you in advance!
+Khvicha Agniashvili|66|Warm black boots, size 44. Thank you in advance!
 Rita Gurchiani|68|A purple tracksuit, size 50. Another colour would be fine too.
 Elena Kobiashvili|73|A digital blood pressure monitor.
 Lela Metreveli|84|Perfume with a sweet scent.
@@ -39,7 +39,7 @@ const ka=`ოთარ კოპალიანი|70|ყავისფერ�
 მესხი ვურიკო|სახელი და ასაკი ზუსტდება|შავი უქუსლო ბოტები, ზომა 40.
 ჯოში ცუცა|94|შოკოლადი და სხვა საახალწლო ტკბილეული.
 მარიამ სიმპლაშვილი|67|ბეჭედი, ზომა 19, და ჯაჭვისებრი სამაჯური.
-ხვიჩა აგნიაშვილი|66|დათბილული შავი ბოტები, ზომა 43. წინასწარ დიდი მადლობა!
+ხვიჩა აგნიაშვილი|66|დათბილული შავი ბოტები, ზომა 44. წინასწარ დიდი მადლობა!
 რიტა გურჩიანი|68|იისფერი სპორტული კოსტიუმი, ზომა 50. შეიძლება სხვა ფერიც.
 ელენა კობიაშვილი|73|წნევის ელექტრონული საზომი აპარატი.
 ლელა მეტრეველი|84|სუნამო ტკბილი არომატით.
