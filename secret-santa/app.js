@@ -42,29 +42,12 @@ function show(i){
  const a=data[n][1]
  age.textContent=a&&Number(a)?a+(lang==='ka'?' წლის':' years old'):a
  wish.textContent=data[n][2].replaceAll('<br>','\n')
- if(changed && opened){
+ if(changed){
   const top=mail.getBoundingClientRect().top
   if(top<0 || top>innerHeight*.75)mail.scrollIntoView({block:'start',behavior:'instant'})
-  unfold()
  }
 }
 const mail=card.parentElement
-let opened=false
-function unfold(){
- mail.classList.remove('opening')
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
- const travel=Math.max(0,card.offsetHeight-105)
- mail.style.setProperty('--travel',travel+'px')
- void mail.offsetWidth
- mail.classList.add('opening')
-}
-const watchMail=new IntersectionObserver(entries=>{
- if(!entries.some(entry=>entry.isIntersecting))return
- watchMail.disconnect()
- opened=true
- unfold()
-},{rootMargin:'0px 0px -28% 0px'})
-watchMail.observe(mail)
 list.onchange=()=>show(list.selectedIndex)
 otari.onclick=()=>show(5)
 card.ontouchstart=e=>x=e.touches[0].clientX
