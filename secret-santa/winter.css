@@ -126,16 +126,3 @@ article h3{font-size:clamp(34px,2.65vw,42px)}
 .strand div,.tree figure{content-visibility:auto}
 .strand div{contain-intrinsic-size:auto 460px}
 .tree figure{aspect-ratio:1}
-
-/* Paper rests between the lining and the front folds. */
-.mail{--depth:clamp(126px,17vw,210px);position:relative;isolation:isolate;max-width:1050px;margin:28px auto 26px;padding:10px 0 calc(var(--depth) - 50px);overflow:clip;scroll-margin-top:24px;filter:drop-shadow(0 12px 13px #510f193b)}
-.mail article{width:91%;max-width:none;margin:0 auto;z-index:2;padding-bottom:72px;box-shadow:0 4px 16px #55131a52;border-radius:4px}
-.mail article:before{display:none}
-.pocket,.fold{position:absolute;inset:auto 0 0;height:var(--depth);border-radius:9px;pointer-events:none}
-.pocket{background:linear-gradient(#651121,#b13b3b);z-index:1}
-.flap{position:absolute;inset:0;background:linear-gradient(160deg,#7a1526,#cc4c44);clip-path:polygon(0 0,100% 0,50% 48%);transform-origin:top;transform:rotateX(180deg)}
-.fold{z-index:3;background:linear-gradient(155deg,#d75445,#921829 49%,#771628 50%,#bc3a35);clip-path:polygon(0 0,50% 46%,100% 0,100% 100%,0 100%)}
-.fold:before,.fold:after{content:'';position:absolute;inset:0;clip-path:polygon(0 100%,50% 40%,100% 100%);background:#e4ad64}
-.fold:after{top:5px;background:linear-gradient(170deg,#d04d42,#8b1325)}
-.fold span{position:absolute;z-index:2;left:50%;top:70%;transform:translate(-50%,-50%);width:clamp(50px,5vw,74px);aspect-ratio:1;border-radius:46% 55% 48% 52%;background:radial-gradient(#a52b21,#71101e);border:5px double #f2c381;color:#ffdc91;box-shadow:0 4px 9px #41071899;display:grid;place-items:center;font:32px Georgia}
-@media(max-width:760px){.mail article{width:94%;padding:24px 5% 55px}.mail{margin:16px auto 20px}.mail article button{max-width:100%}}

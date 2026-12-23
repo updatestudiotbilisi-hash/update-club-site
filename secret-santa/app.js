@@ -34,7 +34,7 @@ function translate(id){
  show(n)
 }
 function show(i){
- const changed=i!==n
+ const dir=Math.sign(i-n)||1
  n=(i+30)%30
  list.selectedIndex=n
  number.textContent='✦   '+L[10]+' '+(n+1)+' '+L[11]+' 30   ✦'
@@ -42,12 +42,14 @@ function show(i){
  const a=data[n][1]
  age.textContent=a&&Number(a)?a+(lang==='ka'?' წლის':' years old'):a
  wish.textContent=data[n][2].replaceAll('<br>','\n')
- if(changed){
-  const top=mail.getBoundingClientRect().top
-  if(top<0 || top>innerHeight*.75)mail.scrollIntoView({block:'start',behavior:'instant'})
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  card.getAnimations().forEach(a=>a.cancel())
+  card.animate([
+   {opacity:.18,transform:`perspective(950px) translateX(${dir*4}%) rotateY(${dir*24}deg) rotateZ(${dir*2}deg)`},
+   {opacity:1,transform:'perspective(950px) translateX(0) rotateY(0) rotateZ(0)'}
+  ],{duration:620,easing:'cubic-bezier(.18,.8,.24,1)'})
  }
 }
-const mail=card.parentElement
 list.onchange=()=>show(list.selectedIndex)
 otari.onclick=()=>show(5)
 card.ontouchstart=e=>x=e.touches[0].clientX
