@@ -72,7 +72,7 @@ try{initial=localStorage.getItem('language')||initial}catch{}
 translate(['ru','ka','en'].includes(initial)?initial:'ru')
 const sky=document.createElement('div')
 sky.className='snow';document.querySelector('header').append(sky)
-for(let i=0;i<55;i++){
+for(let i=0;i<32;i++){
  const dot=document.createElement('span')
  dot.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(8+Math.random()*14)+'s;animation-delay:-'+Math.random()*24+'s;width:'+(2+Math.random()*4)+'px'
  sky.append(dot)
@@ -141,10 +141,3 @@ magic.onclick=e=>{
   star.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1.55) rotate(45deg)',offset:.45},{opacity:0,transform:'scale(.3) rotate(90deg)'}],{duration:850,delay:(glints[i][1]-7)*9})
  })
 }
-const reveal=new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){
-  reveal.unobserve(entry.target)
-  if(!quiet.matches)entry.target.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:740,easing:'ease-out'})
- }
-})
-document.querySelectorAll('#about>div,.tree p,#help li,.closing p').forEach(el=>reveal.observe(el))
