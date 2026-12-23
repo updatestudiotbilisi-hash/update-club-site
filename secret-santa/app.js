@@ -34,7 +34,7 @@ function translate(id){
  show(n)
 }
 function show(i){
- const dir=Math.sign(i-n)||1
+ const changed=i!==n
  n=(i+30)%30
  list.selectedIndex=n
  number.textContent='✦   '+L[10]+' '+(n+1)+' '+L[11]+' 30   ✦'
@@ -42,14 +42,29 @@ function show(i){
  const a=data[n][1]
  age.textContent=a&&Number(a)?a+(lang==='ka'?' წლის':' years old'):a
  wish.textContent=data[n][2].replaceAll('<br>','\n')
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  card.getAnimations().forEach(a=>a.cancel())
-  card.animate([
-   {opacity:.18,transform:`perspective(950px) translateX(${dir*4}%) rotateY(${dir*24}deg) rotateZ(${dir*2}deg)`},
-   {opacity:1,transform:'perspective(950px) translateX(0) rotateY(0) rotateZ(0)'}
-  ],{duration:620,easing:'cubic-bezier(.18,.8,.24,1)'})
+ if(changed && opened){
+  const top=mail.getBoundingClientRect().top
+  if(top<0 || top>innerHeight*.75)mail.scrollIntoView({block:'start',behavior:'instant'})
+  unfold()
  }
 }
+const mail=card.parentElement
+let opened=false
+function unfold(){
+ mail.classList.remove('opening')
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const travel=Math.max(0,card.offsetHeight-105)
+ mail.style.setProperty('--travel',travel+'px')
+ void mail.offsetWidth
+ mail.classList.add('opening')
+}
+const watchMail=new IntersectionObserver(entries=>{
+ if(!entries.some(entry=>entry.isIntersecting))return
+ watchMail.disconnect()
+ opened=true
+ unfold()
+},{rootMargin:'0px 0px -28% 0px'})
+watchMail.observe(mail)
 list.onchange=()=>show(list.selectedIndex)
 otari.onclick=()=>show(5)
 card.ontouchstart=e=>x=e.touches[0].clientX
