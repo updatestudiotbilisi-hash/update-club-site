@@ -4,8 +4,7 @@ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
 const nodes=[document.querySelector('.brand')]
 while(walker.nextNode())if(!walker.currentNode.parentElement.closest("[data-copy]") && walker.currentNode.data.trim())nodes.push(walker.currentNode)
 const original=nodes.map(t=>t.data)
-const languages=document.createElement('aside')
-document.querySelector('nav').append(languages)
+const languages=document.querySelector('nav aside')
 let n=0,x,lang,L,data
 const card=document.querySelector('article')
 for(const [id,label] of Object.entries({ru:'RU',en:'EN',ka:'KA'})){
@@ -77,8 +76,12 @@ for(let i=0;i<32;i++){
  dot.style.cssText='left:'+Math.random()*100+'%;animation-duration:'+(8+Math.random()*14)+'s;animation-delay:-'+Math.random()*24+'s;width:'+(2+Math.random()*4)+'px'
  sky.append(dot)
 }
-const fir=document.querySelector('.tree img'),frame=document.createElement('figure')
-fir.before(frame);frame.append(fir)
+const fir=document.querySelector('.tree img'),frame=fir.closest('figure')
+const visibleEffects=new IntersectionObserver(items=>{
+ for(const item of items)item.target.classList.toggle('lit',item.isIntersecting)
+})
+visibleEffects.observe(frame)
+visibleEffects.observe(sky)
 for(const side of ['left','right']){
  const strand=document.createElement('div')
  strand.className='strand '+side
@@ -87,7 +90,7 @@ for(const side of ['left','right']){
  const colors=['#ffb326','#f24339','#41beba','#ffbb39','#e23e34','#78ae54']
  function sizeStrand(){
   const count=Math.ceil(document.body.offsetHeight/460)
-  while(strand.childElementCount>count)strand.lastElementChild.remove()
+  while(strand.childElementCount>count){visibleEffects.unobserve(strand.lastElementChild);strand.lastElementChild.remove()}
   while(strand.childElementCount<count){
    const part=document.createElement('div')
    part.innerHTML='<svg viewBox="0 0 64 460" preserveAspectRatio="none"><path d="M32 0 Q66 115 32 230 T32 460" /></svg>'
@@ -97,7 +100,7 @@ for(const side of ['left','right']){
     lamp.style.cssText='top:'+(i*10+5)+'%;left:'+(50+(i<5?1:-1)*106.25*t*(1-t))+'%;color:'+colors[(i+strand.childElementCount*10)%6]+';--delay:-'+(Math.random()*4)+'s;--tilt:'+(i%2?32:-32)+'deg'
     part.append(lamp)
    }
-   strand.append(part)
+   strand.append(part);visibleEffects.observe(part)
   }
  }
  new ResizeObserver(sizeStrand).observe(document.body)
