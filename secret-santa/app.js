@@ -144,7 +144,11 @@ scenes.forEach((scene,i)=>{
  field.className='stars'
  field.setAttribute('aria-hidden','true')
  const positions=[[3,19],[95,34],[6,82],[92,84],[51,12],[53,74],[23,10],[76,90]]
- if(scene.matches('#about,.closing'))positions.length=4
+ if(scene.matches('.closing'))positions.length=4
+ if(scene.matches('.tree,#about')){
+  field.classList.add('spread')
+  positions.push([0,0],[0,0])
+ }
  if(scene.id==='letters')positions.push([14,46],[84,65],[22,76],[80,29])
  positions.forEach(([x,y],j)=>{
   const star=document.createElement('i')
