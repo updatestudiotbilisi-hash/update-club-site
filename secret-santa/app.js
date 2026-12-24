@@ -1,7 +1,7 @@
 const byId=id=>document.getElementById(id)
 const [list,person,age,wish,number,modal,msg,tg,wa,copy]=
  ['list','person','age','wish','number','modal','msg','tg','wa','copy'].map(byId)
-const claimed=new Set([2,15])
+const claimed=new Set([2,6,15])
 const statusLabels={
  ru:['Выполнено','Это письмо уже забрал Тайный Санта'],
  en:['Fulfilled','A Secret Santa has already chosen this letter'],
