@@ -278,3 +278,29 @@ img{height:auto}.house img{max-width:100%}
  .spread i:nth-child(9){--sx:23%;--sy:calc(100% - 35px)}
  .spread i:nth-child(10){--sx:3%;--sy:76%}
 }
+
+@media(max-width:820px){
+ /* Larger ornaments in the open bands, smaller ones in the margins. */
+ .stars i:nth-child(n){animation-name:drift;width:min(4.1vw,23px);max-width:none}
+ .stars i:nth-child(2){width:min(3.4vw,19px)}
+ .stars i:nth-child(3){width:min(4.6vw,26px);left:3.4%!important}
+ .row>.spread i:nth-child(n){width:var(--diameter,min(4.1vw,24px));max-width:none}
+ .spread i:nth-child(2){--diameter:clamp(28px,8vw,40px)}
+ .spread i:nth-child(3){--diameter:clamp(17px,5vw,25px)}
+ .spread i:nth-child(4){--diameter:clamp(23px,6.6vw,33px);--sy:32px}
+ .spread i:nth-child(5){--diameter:clamp(28px,8.8vw,38px);--sy:28px}
+ .spread i:nth-child(7){--diameter:clamp(20px,6vw,30px)}
+ .spread i:nth-child(8){--diameter:clamp(30px,9vw,38px);--sy:calc(100% - 28px)}
+ .spread i:nth-child(9){--diameter:clamp(18px,5.5vw,25px)}
+ .spread i:nth-child(10){--diameter:min(3.6vw,20px)}
+ header .stars i:nth-child(2){left:89%!important;top:45%!important;width:min(9vw,48px)}
+ header .stars i:nth-child(3){left:11%!important;top:61%!important;width:min(7vw,38px)}
+ header .stars i:nth-child(4){left:85%!important;top:94%!important;width:min(6vw,32px)}
+ .invite .stars i:nth-child(3),#help .stars i:nth-child(3){left:8%!important;width:min(7.5vw,42px)}
+ .today .stars i:nth-child(4){top:24px!important;left:78%!important;width:min(7vw,32px)}
+ .closing .stars i:nth-child(1),footer .stars i:nth-child(1){top:25px!important;left:16%!important;width:min(8vw,34px)}
+ .closing .stars i:nth-child(2),footer .stars i:nth-child(2){top:20px!important;left:79%!important;width:min(5.8vw,26px)}
+ #letters .stars i:nth-child(3),#letters .stars i:nth-child(4){top:157px!important;width:min(7vw,30px)}
+ #letters .stars i:nth-child(3){left:12%!important}
+ #letters .stars i:nth-child(4){left:85%!important}
+}
