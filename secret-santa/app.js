@@ -1,3 +1,6 @@
+const byId=id=>document.getElementById(id)
+const [list,person,age,wish,number,modal,msg,tg,wa,copy]=
+ ['list','person','age','wish','number','modal','msg','tg','wa','copy'].map(byId)
 const claimed=new Set([2,15])
 const statusLabels={
  ru:['Выполнено','Это письмо уже забрал Тайный Санта'],
@@ -53,7 +56,7 @@ function show(i){
  const a=data[n][1]
  age.textContent=a&&Number(a)?a+(lang==='ka'?' წლის':' years old'):a
  wish.textContent=data[n][2].replaceAll('<br>','\n')
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(card.animate && card.getAnimations && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   card.getAnimations().forEach(a=>a.cancel())
   card.animate([
    {opacity:.18,transform:`perspective(950px) translateX(${dir*4}%) rotateY(${dir*24}deg) rotateZ(${dir*2}deg)`},
@@ -62,8 +65,8 @@ function show(i){
  }
 }
 list.onchange=()=>show(list.selectedIndex)
-card.ontouchstart=e=>x=e.touches[0].clientX
-card.ontouchend=e=>{let delta=x-e.changedTouches[0].clientX;if(Math.abs(delta)>65)show(n+Math.sign(delta))}
+card.ontouchstart=e=>x=e.target.closest('button')?null:e.touches[0].clientX
+card.ontouchend=e=>{if(x===null)return;let delta=x-e.changedTouches[0].clientX;if(Math.abs(delta)>65)show(n+Math.sign(delta))}
 function links(){
  const t=encodeURIComponent(msg.value)
  tg.href='https://t.me/Update_Tbilisi?text='+t
@@ -74,8 +77,28 @@ function respond(pool){
  if(!pool && claimed.has(n+1))return
  const who='№ '+(n+1)+' ('+person.textContent+')'
  msg.value=pool?{ru:'Здравствуйте, команда UPDATE! Хочу принять участие в рождественском сборе для Catharsis. Подскажите, как это сделать?',en:'Hello, UPDATE team! How can I contribute to the Christmas collection for Catharsis?',ka:'გამარჯობა, UPDATE-ის გუნდო! როგორ შემიძლია Catharsis-ისთვის საშობაო თანხის შეგროვებაში მონაწილეობა?'}[lang]:{ru:'Здравствуйте, команда UPDATE! Хочу исполнить желание из письма '+who+' для подопечного Catharsis. Оно ещё свободно? Как передать подарок?',en:'Hello, UPDATE team! I’d love to be Secret Santa for Catharsis letter '+who+'. Is this wish still available? How can I deliver the gift?',ka:'გამარჯობა, UPDATE-ის გუნდო! მსურს Catharsis-ის საიდუმლო სანტა გავხდე. წერილი '+who+' ჯერ კიდევ თავისუფალია? როგორ გადმოგცეთ საჩუქარი?'}[lang]
- links();modal.showModal()
+ links()
+ if(typeof modal.showModal==='function') modal.showModal()
+ else modal.setAttribute('open','')
+ modal.scrollTop=0
 }
+document.querySelectorAll('a[href="#letters"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  event.preventDefault()
+  if(claimed.has(n+1))show(data.findIndex((_,i)=>!claimed.has(i+1)))
+  byId('letters').scrollIntoView({block:'start'})
+  list.focus({preventScroll:true})
+ })
+})
+document.querySelectorAll('[data-step]').forEach(button=>{
+ button.addEventListener('click',()=>show(n+Number(button.dataset.step)))
+})
+byId('claim').addEventListener('click',()=>respond(false))
+byId('contribute').addEventListener('click',()=>respond(true))
+modal.querySelector('.close').addEventListener('click',()=>{
+ if(typeof modal.close==='function')modal.close()
+ else modal.removeAttribute('open')
+})
 msg.oninput=links
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);copy.textContent=L[3]}catch{msg.select();copy.textContent=L[4]}}
 let initial='ru'
@@ -98,7 +121,8 @@ scenes.forEach((scene,i)=>{
  const field=document.createElement('div')
  field.className='stars'
  field.setAttribute('aria-hidden','true')
- const positions=[[3,19],[95,34],[6,82],[92,89],[51,9],[53,74],[23,5],[76,95]]
+ const positions=[[3,19],[95,34],[6,82],[92,84],[51,12],[53,74],[23,10],[76,90]]
+ if(scene.matches('#about,.closing'))positions.length=4
  if(scene.id==='letters')positions.push([14,46],[84,65],[22,76],[80,29])
  positions.forEach(([x,y],j)=>{
   const star=document.createElement('i')
