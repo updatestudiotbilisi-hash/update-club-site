@@ -204,17 +204,21 @@ dialog .close{width:46px;height:46px}
 .stars i:nth-child(n+7){max-width:min(3vw,42px)}
 #about .stars i,.closing .stars i{top:18%!important}
 #about .stars i:nth-child(n+3),.closing .stars i:nth-child(n+3){top:61%!important}
-.closing{display:block;background:linear-gradient(#fff1d8,#ffe7c1);color:#13382b;padding:clamp(50px,6vw,108px) 5vw 0;text-align:center}
+.closing{overflow:clip;display:block;background:#071932 url(midnight.webp);color:#fffaf2;padding:clamp(50px,6vw,108px) 5vw 0;text-align:center}
 .closing p{max-width:36em;text-wrap:balance;margin:0 auto 1em}
-.closing em{color:#8b150e;font-size:clamp(42px,6.4vw,116px);margin:.34em auto}
-.portraits{display:flex;align-items:flex-end;justify-content:center;margin:clamp(28px,4vw,80px) auto 0;mix-blend-mode:multiply}
-.closing .portraits img{display:block;width:25%;margin:0;mask-image:none}
-.closing .portraits img:nth-child(2){width:31%}
-.closing .portraits img:nth-child(3){width:20%}
-.closing .portraits img:last-child{width:24%}
+.closing em{color:var(--gold);font-size:clamp(42px,6.4vw,116px);margin:.34em auto}
+
+.horse{mask-image:none;clip-path:url(#pony)}
+.today>img{mask-image:none}
+.portraits{position:relative;width:min(80vw,1120px);aspect-ratio:100/39;margin:clamp(28px,4vw,74px) auto 0}
+.closing .portraits img{position:absolute;bottom:0;margin:0;mask-image:none}
+.portraits img:first-child{clip-path:url(#bread);left:0;width:36%;z-index:1}
+.portraits img:nth-child(2){clip-path:url(#cap);left:12%;width:54%;bottom:-1%}
+.portraits img:nth-child(3){clip-path:url(#cane);left:43%;width:29%;z-index:2}
+.portraits img:last-child{clip-path:url(#hood);right:0;width:37%;z-index:3}
 @media(max-width:820px){
  .closing{padding-inline:7vw}
- .portraits{margin-inline:-7vw}
+ .portraits{width:100vw;margin-inline:-7vw}
  .closing p{font-size:20px}
 }
 img{height:auto}.house img{max-width:100%}
