@@ -22,7 +22,7 @@ svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.4}
 .hero{min-height:min(790px,88svh);padding-block:3vw;text-align:center}
 .hero>*{width:48%}
 img{display:block;max-width:100%}
-.horse,.row>img,.closing img{mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent),linear-gradient(transparent,black 6%,black 96%,transparent);mask-composite:intersect}
+.row>img,.closing img{mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent),linear-gradient(transparent,black 6%,black 96%,transparent);mask-composite:intersect}
 .horse{max-height:78svh;object-fit:contain}
 small{color:var(--gold)}
 h1,h2,h3{font-weight:400;text-wrap:balance}
@@ -208,9 +208,9 @@ dialog .close{width:46px;height:46px}
 .closing p{max-width:36em;text-wrap:balance;margin:0 auto 1em}
 .closing em{color:var(--gold);font-size:clamp(42px,6.4vw,116px);margin:.34em auto}
 
-.horse{mask-image:none;clip-path:url(#pony)}
+
 .today>img{mask-image:none}
-.portraits{position:relative;width:min(80vw,1120px);aspect-ratio:100/39;margin:clamp(28px,4vw,74px) auto 0}
+.portraits{position:relative;transform:translateY(5%);width:min(80vw,1120px);aspect-ratio:100/39;margin:clamp(28px,4vw,74px) auto 0}
 .closing .portraits img{position:absolute;bottom:0;margin:0;mask-image:none}
 .portraits img:first-child{clip-path:url(#bread);left:0;width:36%;z-index:1}
 .portraits img:nth-child(2){clip-path:url(#cap);left:12%;width:54%;bottom:-1%}
