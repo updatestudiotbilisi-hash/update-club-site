@@ -15,6 +15,8 @@ const original=nodes.map(t=>t.data)
 const languages=document.querySelector('nav aside')
 let n=0,x,lang,L,data
 const card=document.querySelector('article')
+const pager=document.querySelector('.pager')
+const pagerLabels={ru:['Назад','Дальше'],en:['Back','Next'],ka:['წინა','შემდეგი']}
 for(const [id,label] of Object.entries({ru:'RU',en:'EN',ka:'KA'})){
  const b=document.createElement('button')
  b.textContent=label;b.lang=id;b.title={ru:'Русский',ka:'ქართული',en:'English'}[id]
@@ -25,6 +27,10 @@ function translate(id){
  try{localStorage.setItem('language',id)}catch{}
  for(const b of languages.children)b.setAttribute('aria-pressed',b.lang===id)
  L=labels[id].split('|')
+ pager.querySelectorAll('button').forEach((button,i)=>{
+  button.textContent=i?pagerLabels[id][i]+' ›':'‹ '+pagerLabels[id][i]
+  button.setAttribute('aria-label',L[5+i])
+ })
  const keys=[0,1,2,3,4,5,9,21,23,24,22,28,31,10,11,12,13,14,15,33,34,35,36]
  const texts=id==='ru'?original:words[id].split('|')
  keys.forEach((key,i)=>{if(i)nodes[i].data=id==='ru'?original[i]:texts[key]})
@@ -47,6 +53,7 @@ function show(i){
  const dir=Math.sign(i-n)||1
  n=(i+30)%30
  list.selectedIndex=n
+ pager.querySelector("span").textContent=(n+1)+" / "+data.length
  const done=claimed.has(n+1)
  card.querySelector('button').hidden=done
  document.getElementById('stamp').textContent=done?statusLabels[lang][0]:''
@@ -56,7 +63,7 @@ function show(i){
  const a=data[n][1]
  age.textContent=a&&Number(a)?a+(lang==='ka'?' წლის':' years old'):a
  wish.textContent=data[n][2].replaceAll('<br>','\n')
- if(card.animate && card.getAnimations && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!matchMedia('(max-width:820px)').matches && card.animate && card.getAnimations && !matchMedia('(prefers-reduced-motion: reduce)').matches){
   card.getAnimations().forEach(a=>a.cancel())
   card.animate([
    {opacity:.18,transform:`perspective(950px) translateX(${dir*4}%) rotateY(${dir*24}deg) rotateZ(${dir*2}deg)`},
@@ -65,8 +72,23 @@ function show(i){
  }
 }
 list.onchange=()=>show(list.selectedIndex)
-card.ontouchstart=e=>x=e.target.closest('button')?null:e.touches[0].clientX
-card.ontouchend=e=>{if(x===null)return;let delta=x-e.changedTouches[0].clientX;if(Math.abs(delta)>65)show(n+Math.sign(delta))}
+function turnPage(step){
+ show(n+step)
+ if(matchMedia('(max-width:820px)').matches){
+  card.scrollIntoView({block:'start'})
+ }
+}
+let startY
+card.ontouchstart=e=>{
+ x=e.touches.length===1 && !e.target.closest('button')?e.touches[0].clientX:null
+ startY=e.touches[0].clientY
+}
+card.ontouchend=e=>{
+ if(x==null)return
+ const dx=x-e.changedTouches[0].clientX,dy=startY-e.changedTouches[0].clientY
+ x=null
+ if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.4)turnPage(Math.sign(dx))
+}
 function links(){
  const t=encodeURIComponent(msg.value)
  tg.href='https://t.me/Update_Tbilisi?text='+t
@@ -91,7 +113,7 @@ document.querySelectorAll('a[href="#letters"]').forEach(link=>{
  })
 })
 document.querySelectorAll('[data-step]').forEach(button=>{
- button.addEventListener('click',()=>show(n+Number(button.dataset.step)))
+ button.addEventListener('click',()=>turnPage(Number(button.dataset.step)))
 })
 byId('claim').addEventListener('click',()=>respond(false))
 byId('contribute').addEventListener('click',()=>respond(true))

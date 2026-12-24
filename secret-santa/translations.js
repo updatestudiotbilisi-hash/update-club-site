@@ -6,7 +6,7 @@ Gulnara Gogoladze||A raspberry-coloured Nike tracksuit (a sleeveless top and tra
 Otari Romanishvili|92|“I’ve never had a Father Frost of my own, and I’ve never asked him for anything. I was always the one playing Father Frost. This is the first time in my life I’m writing a letter like this.<br><br>For New Year, I’d really love a warm black tracksuit to wear outdoors. A zip-up jacket without a hood and loose trousers with pockets and no cuffs. Size XL.<br><br>If possible, I’d also love a set of bed linen for a single bed.<br><br>Thank you so much!”
 Zura Kharaidze|83|Black slip-on shoes with low heels and soft soles, without fastenings or laces. Size 44.
 Aza Gugava|85|Glasses, +3.5 dioptres.
-Meskhi Vuriko|Name and age to be confirmed|Black flat boots, size 40.
+Meskhi Vuriko||Black flat boots, size 40.
 Joshi Tsutsa|94|Chocolate and other sweets for New Year.
 Mariam Simplashvili|67|A ring in size 19 and a chain bracelet.
 Khvicha Agniashvili|66|Warm black boots, size 44. Thank you in advance!
@@ -16,7 +16,7 @@ Lela Metreveli|84|Perfume with a sweet scent.
 Naili Tsutskiridze|72|An inexpensive vacuum cleaner.
 Nina Sokolava|64|A warm, soft, plain dressing gown, size 48 or 50.
 Guram Gviniashvili||Cognac and chocolate.
-Ana Buziashvili|40|Warm fabric trousers, size 42, and black boots, size 37.
+Ana Buziashvili||Warm fabric trousers, size 42, and black boots, size 37.
 Elena Kabroshvili|77|Warm black ankle boots, size 37.
 Nanuri Chitadze|66|A Tefal frying pan or saucepan.
 Pati Tadzelili|73|A kitchen mixer.
@@ -36,7 +36,7 @@ const ka=`ოთარ კოპალიანი|70|ყავისფერ�
 ოთარი რომანიშვილი|92|„მე არასდროს მყოლია თოვლის ბაბუა და მისთვის არასდროს არაფერი მითხოვია. პირიქით, ყოველთვის თავად ვიყავი თოვლის ბაბუა. ცხოვრებაში პირველად ვწერ ასეთ წერილს.<br><br>ახალი წლისთვის ძალიან მინდა თბილი შავი სპორტული კოსტიუმი, რომ გარეთაც ჩავიცვა. ზედა ელვაშესაკრავით, კაპიუშონის გარეშე, შარვალი თავისუფალი, ჯიბეებით, ბოლოებში მანჟეტების გარეშე. ზომა XL.<br><br>ასევე, თუ შესაძლებელი იქნება, გამიხარდება ერთადგილიანი თეთრეულის კომპლექტიც.<br><br>დიდი მადლობა!“
 ზურა ხარაიძე|83|შავი ფეხსაცმელი დაბალ ქუსლზე, რბილი ძირით, შესაკრავებისა და თასმების გარეშე. ზომა 44.
 აზა გუგავა|85|სათვალე, +3,5 დიოპტრია.
-მესხი ვურიკო|სახელი და ასაკი ზუსტდება|შავი უქუსლო ბოტები, ზომა 40.
+მესხი ვურიკო||შავი უქუსლო ბოტები, ზომა 40.
 ჯოში ცუცა|94|შოკოლადი და სხვა საახალწლო ტკბილეული.
 მარიამ სიმპლაშვილი|67|ბეჭედი, ზომა 19, და ჯაჭვისებრი სამაჯური.
 ხვიჩა აგნიაშვილი|66|დათბილული შავი ბოტები, ზომა 44. წინასწარ დიდი მადლობა!
@@ -46,7 +46,7 @@ const ka=`ოთარ კოპალიანი|70|ყავისფერ�
 ნაილი ცუცქირიძე|72|იაფი მტვერსასრუტი.
 ნინა სოკოლავა|64|თბილი, რბილი, სადა ერთფეროვანი ხალათი, ზომა 48 ან 50.
 გურამ ღვინიაშვილი||კონიაკი და შოკოლადი.
-ანა ბუზიაშვილი|40|თბილი ქსოვილის შარვალი, ზომა 42, და შავი ბოტები, ზომა 37.
+ანა ბუზიაშვილი||თბილი ქსოვილის შარვალი, ზომა 42, და შავი ბოტები, ზომა 37.
 ელენა კაბროშვილი|77|დათბილული შავი ნახევარჩექმები, ზომა 37.
 ნანური ჩიტაძე|66|Tefal-ის ტაფა ან ქვაბი.
 პატი თაძელილი|73|სამზარეულოს მიქსერი.
